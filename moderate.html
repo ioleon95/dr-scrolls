@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Dungeon Rivals — the Verse System (moderate / player handbook)</title>
+<title>Rival Rites · Player handbook</title>
 <style>
   :root{
     --bg:#0e1116; --card:#161b22; --card2:#1b222c; --line:#30363d; --ink:#e6edf3; --soft:#8b949e;
@@ -108,13 +108,14 @@
   footer{text-align:center;color:var(--soft);font-size:13px;margin-top:32px;}
   footer a{color:var(--accent);}
   @media (max-width:760px){.g2,.g3,.gloss,.pantheons{grid-template-columns:1fr;}}
+.modebar{flex-wrap:wrap} .term p{margin:0.3em 0} @media(max-width:650px){.gloss,.grid.g2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>📖 Dungeon Rivals — the Verse System</h1>
-    <p class="sub">Moderate view · the player’s handbook. How Scriptures, Verses, Gods and levels actually work.</p>
+    <h1>Rival Rites · Player handbook</h1>
+    <p class="sub">Standard Rites · Scripture building · Miracle dice · Combat and card keywords</p>
   </header>
 
   <div class="modebar">
@@ -123,310 +124,60 @@
     <a href="outline.html">🛠️ Technical</a>
     <a href="scrolls.html">🧿 Scrolls</a>
   </div>
-
-  <!-- A. BUILDING A SCRIPTURE + POWER SYSTEM -->
-  <div class="sec">
-    <p class="kicker">Before the match</p>
-    <h2>🧩 Building a Scripture</h2>
-    <p class="lead">A <b>Scripture</b> is the deck of <b>Verses</b> you bring into a match.
-      Your <b>Character determines your God</b>, and your God sets your identity — a bit like
-      how a commander sets your colors in Magic. You then build a legal Scripture:</p>
-
-    <ul class="rules">
-      <li><span class="n">1</span><div><b>Power &le; 60.</b> Every Verse has a <b>Power Cost</b>. Your whole Scripture must spend <b>no more than 60 Power</b> (budget cap, not a fixed target).</div></li>
-      <li><span class="n">2</span><div><b>At least 30 Verses.</b> More cheap Verses vs. fewer expensive ones is the core deckbuilding tension.</div></li>
-      <li><span class="n">3</span><div><b>Singleton.</b> No two copies of the same Verse — <i>unless</i> a God or a Verse rule specifically allows it.</div></li>
-      <li><span class="n">4</span><div><b>Divine cap.</b> At most <b>one Divine</b> Verse per Scripture. There is <b>no separate Sacred cap</b>: the 60-Power budget and minimum 30-card Scripture constrain expensive-card inclusion.</div></li>
-    </ul>
-
-    <p class="kicker" style="margin-top:18px">The power system</p>
-    <div class="grid g3">
-      <div class="box"><h3>Power Cost</h3><p>Each Verse is priced. Stronger, higher-tier Verses cost more of your 60-Power budget.</p></div>
-      <div class="box"><h3>The trade-off</h3><p>Spend big on a few bombs, or spread thin across many reliable Verses. You can’t have both.</p></div>
-      <div class="box"><h3>Downside scales</h3><p>A Verse’s <i>drawback</i> grows with its power &amp; tier — power is never free.</p></div>
-    </div>
-
-    <p class="kicker" style="margin-top:20px">Verse filters — who may run a Verse</p>
-    <p class="lead" style="margin-bottom:12px">Every Verse carries a <b>Faction</b>, one or more <b>Moral Traits</b>, and may be
-      <b>God-Locked</b>. Your God only accepts Verses whose traits it favors — that gate is what makes
-      each God’s Scripture feel different.</p>
-    <div class="grid g3">
-      <div class="box"><h3>Faction</h3><p><span class="pill up">Heroic</span> <span class="pill down">Villainous</span> <span class="pill">Neutral</span></p></div>
-      <div class="box"><h3>God-Locked</h3><p>Optional. Exclusive to a single God — only that God’s devotees may run it.</p></div>
-      <div class="box"><h3>Neutral Verses</h3><p>Faction-neutral — legal in <i>any</i> Scripture, under any God.</p></div>
-    </div>
-    <div class="grid g2" style="margin-top:12px">
-      <div class="box"><h3 style="color:var(--villain)">🦹 Villain traits — the 7 Sins</h3>
-        <p>Pride · Greed · Lust · Envy · Gluttony · Wrath · Sloth</p></div>
-      <div class="box"><h3 style="color:var(--hero)">🦸 Hero traits — the 7 Virtues</h3>
-        <p>Humility · Charity · Chastity · Kindness · Temperance · Patience · Diligence</p></div>
-    </div>
-    <p class="note">Classic pairings (sin ↔ virtue): Pride↔Humility · Greed↔Charity · Lust↔Chastity · Envy↔Kindness · Gluttony↔Temperance · Wrath↔Patience · Sloth↔Diligence.</p>
-    <div class="example" style="margin-top:12px">
-      <b>How a God gates a Scripture.</b> Each God favors a set of Moral Traits — and can <i>mix</i> sin &amp; virtue.
-      A devotee’s Scripture may hold Verses of those traits, plus that God’s <b>God-Locked</b> Verses, plus any <b>Neutral</b> Verse.
-      <br>· e.g. <b>The Skittering Maw</b> favors <span class="pill down">Gluttony</span> <span class="pill down">Greed</span> <span class="pill up">Patience</span>
-      → Maw Scriptures accept those traits + Maw-exclusive + Neutral Verses. <span class="q">❓ confirm each God’s trait set</span>
-    </div>
-  </div>
-
-  <!-- B. HIERARCHY OF VERSES -->
-  <div class="sec">
-    <p class="kicker">Verse hierarchy</p>
-    <h2>🃏 What a Verse is (and the tier ladder)</h2>
-    <p class="lead">A Verse is a small, permanent effect with an <b>upside and a scaling downside</b>.
-      Behavior is pure data — Verses only <b>Add / Subtract / Multiply / Declare / Edit</b> your stats
-      through one shared calculator (see §Gods). Its <b>Tier</b> is authored, not earned. There is
-      <b>no rarity</b> — the four tiers are the whole ladder.</p>
-    <p class="lead"><b>Stat effects (+/- stats) are reserved for Standard &amp; Doctrine.</b>
-      <b>Sacred &amp; Divine are text-first</b> — their power lives almost entirely in their
-      <i>rules text</i>, and they rarely (ideally never) carry raw +/- stats.</p>
-
-    <div class="ladder">
-      <div class="tier standard"><b style="color:#c3cbd6">Standard · grey</b><small>Generic, flexible, cheap. Mild trade-off. Carries +/- stats.</small>
-        <div style="margin-top:8px"><span class="pill up">+2 Attack</span> <span class="pill down">−1 Speed</span></div></div>
-      <div class="tier doctrine"><b style="color:#4fd67f">Doctrine · green</b><small>Sharper stat effects, situational, mid cost.</small>
-        <div style="margin-top:8px"><span class="pill up">+3 Attack</span> <span class="pill down">−2 Defense</span></div></div>
-      <div class="tier sacred"><b style="color:#c39bf0">Sacred · purple</b><small>Text-first. A keyword engine with a lighter scaling cost — rarely any stats.</small>
-        <div style="margin-top:8px"><span class="pill">Devour &amp; grow</span> <span class="pill down">cost: scales</span></div></div>
-      <div class="tier divine"><b style="color:#f0c04a">Divine · gold</b><small>Text-first, the biggest swings. Most powerful <i>and</i> most punishing. Max 1 per Scripture.</small>
-        <div style="margin-top:8px"><span class="pill">rewrites a rule</span> <span class="pill down">cost: severe &amp; scaling</span></div></div>
-    </div>
-    <p class="note">Design bar: <b>Sacred/Divine feel exotic and text-driven</b> — you build a Scripture to <i>counter-balance</i> their scaling cost. <b>Standard/Doctrine feel generic and stat-driven</b>. Every Verse should feel fair — a genuine risk/reward choice.</p>
-  </div>
-
-  <!-- C. WORD GLOSSARY -->
-  <div class="sec">
-    <p class="kicker">The keyword engine</p>
-    <h2>📜 Word Glossary</h2>
-    <p class="lead">Verses are written as <b>rules text</b>. The <b>words in quotes are parameters</b> —
-      Gods and Verses rewrite them (e.g. <code>choose "one"</code> becomes <code>choose "three"</code>).
-      This is the language the whole draw runs on.</p>
-
-    <p class="subk">Zones — where Verses live</p>
+  <section class="sec"><p class="kicker">01 · Standard Rites</p><h2>One preparation, one invasion</h2><p class="lead">The default run gives you 3 minutes to prepare and 7 minutes to invade. Check your match settings for timer changes. Your Devotee crosses into enemy territory while home defenses fight automatically.</p>
     <div class="gloss">
-      <div class="term"><b>Scripture</b><p>Your built <b>deck &amp; draw pool</b> — ≥30 Verses, ≤60 Power, singleton.</p></div>
-      <div class="term"><b>Slot</b><p>A limited space that holds one drawn/loaded Verse. <b>3 draw / 3 load.</b></p></div>
-      <div class="term key"><b>Gospel</b><p>Your <b>active zone</b> — the Verses applied to your character. <b>Max 6.</b> When full you <b>may replace</b> one to add another; the replaced Verse goes to <b>Ether</b>.</p></div>
-      <div class="term key"><b>Ether</b><p>Your <b>discard zone</b>. Discarded, Sacrificed, or replaced Verses go here — some keywords pull them back.</p></div>
+      <div class="term key"><b>Hero victory</b><p>Defeat the Villcore, pick up the Unstable Core and return it to the entrance altar inside the dungeon. Defeating the Villcore alone leaves the objective unfinished.</p></div>
+      <div class="term key"><b>Villain victory</b><p>Break the Castle core before the Hero delivers the Unstable Core. A timed invasion that ends without a winner is a draw.</p></div>
+      <div class="term key"><b>Competitive Endless</b><p>Survive incoming waves. A fallen Villcore loses its board immediately. There is no delivery step.</p></div>
+      <div class="term key"><b>Story</b><p>Chapter objectives, timers and access to Miracles can differ. Follow the chapter’s objective and tribute prompts.</p></div>
     </div>
+  </section>
 
-    <p class="subk">Core flow</p>
+  <section class="sec"><p class="kicker">02 · Deck building</p><h2>Choose a God and assemble a Scripture</h2><p class="lead">A Scripture contains at least <b>10 distinct Verses</b> and costs at most <b>60 Power</b>. Include at most <b>one Divine</b>. You can leave Power unspent.</p>
     <div class="gloss">
-      <div class="term"><b>Level up</b><p>A purchased level grants one standard draw to claim; claiming starts draw → choice → activation without pausing.</p></div>
-      <div class="term"><b>Draw "N"</b><p>Reveal N Verses from your Scripture into your <b>Slots</b>.</p></div>
-      <div class="term"><b>Load</b><p>Placing a Verse into a Slot so it can resolve. Loading <b>consumes a Slot</b>.</p></div>
-      <div class="term"><b>May</b><p>Optional. <code>may choose</code> = you can decline.</p></div>
-      <div class="term"><b>Choose "N"</b><p>Keep N of the drawn Verses to activate.</p></div>
-      <div class="term"><b>Discard "N"</b><p>Send N Verses to <b>Ether</b>. Gone from your pool <i>unless</i> a rule returns them.</p></div>
-      <div class="term"><b>Activate</b><p>Resolve a Verse — apply its effect and place it in your <b>Gospel</b> (permanent for the match).</p></div>
-      <div class="term"><b>Next</b><p>The next Verse in Scripture order. <code>Activate "Next" "one"</code> = fire the top card.</p></div>
-      <div class="term"><b>from Scripture</b><p>Effect draws straight off your Scripture instead of a Slot (works even with all Slots locked).</p></div>
+      <div class="term key"><b>Alignment</b><p>Neutral cards fit both sides. Otherwise match the faction and at least one of the God’s traits. An explicit God lock must also match. A card’s source God alone does not lock it.</p></div>
+      <div class="term key"><b>Tier and Power</b><p>Standard, Doctrine, Sacred and Divine are the four tiers. Printed Power counts toward your deck budget and sets the base price to activate a drawn Verse. The deck budget gives you no starting currency.</p></div>
+      <div class="term key"><b>Gusect · Twin Brood</b><p>Tier 1 minions spawn in pairs when space allows. Leave room around production tiles.</p></div>
+      <div class="term key"><b>Kama · Restless Dens</b><p>Dens produce minions twice as fast. Plan space for the extra recruits.</p></div>
+      <div class="term key"><b>Thaddaeus · Stone Oath</b><p>Walls and towers have 50% more health at every level, including immediately after placement.</p></div>
+      <div class="term key"><b>Yorn · Binding Volley</b><p>Each tower shot has a 35% chance to root its target for 3 seconds. Cover approaches with overlapping firing lanes.</p></div>
     </div>
+  </section>
 
-    <p class="subk">Shipped keywords</p>
+  <section class="sec"><p class="kicker">03 · Economy</p><h2>Roll a Miracle and choose how to spend it</h2><p class="lead">Heroes pay Gold and Villains pay Resonite. The first purchase rolls three dice. Each purchase adds one die to the next roll. Each die has six faces, two granting 1 Favor, one granting 2 Favor, two granting 1 Power and one granting 2 Power.</p>
     <div class="gloss">
-      <div class="term key"><b>Sanctify "N"</b><p>Return N Verses <b>to the draw pool</b> — they can appear again.</p></div>
-      <div class="term key"><b>Reverent</b><p><b>Hold</b> a Verse for your next level-up instead of resolving now.</p></div>
-      <div class="term key"><b>Ascend</b><p>Target a Slot: <b>discard</b> its Verse, replace with a <b>random stronger</b> one, and <b>lock the Slot</b> (−1 future draw).</p></div>
+      <div class="term key"><b>Level</b><p>Start at level 1. Each purchase raises your level until level 10. Further purchases still roll dice at the final level price.</p></div>
+      <div class="term key"><b>Draw</b><p>Normally, 1 Favor draws one Verse into your hand. Other offers stay there. If the deck is empty, Ether refills it when available.</p></div>
+      <div class="term key"><b>Activate</b><p>Pay the displayed Power cost to move one card from your hand into your Gospel. Resolve its benefit. Other held cards stay available.</p></div>
+      <div class="term key"><b>Devotee training</b><p>Spend 1 Favor or 1 Power for +4 attack damage, +4 maximum health with 4 healing, or +0.2 attack speed. Consider saving for a Verse before spending the last point.</p></div>
     </div>
+  </section>
 
-    <p class="subk">Sacrifice &amp; Ether &middot; the Saint</p>
+  <section class="sec"><p class="kicker">04 · Combat</p><h2>Read the battlefield</h2><p class="lead">Damage type and control effects are separate. Cold resistance halves cold damage when granted by the corresponding defensive Verse. Freedom stops slows and roots. Freeze and stun can still interrupt protected units.</p>
     <div class="gloss">
-      <div class="term key"><b>Sacrifice</b><p>Choose a Verse in your <b>Gospel</b> and discard it (→ Ether); then <b>Gain benefit</b> (e.g. <code>Activate "two"</code> this level-up, or <b>Revive</b> a Verse).</p></div>
-      <div class="term key"><b>Revive</b><p>Choose a Verse from your <b>Ether</b> and <b>Activate</b> it — it returns to your Gospel.</p></div>
-      <div class="term key"><b>Martyr</b><p><i>Triggered.</i> When a Verse enters your <b>Ether</b> (discarded/Sacrificed), <b>Gain benefit</b>.</p></div>
+      <div class="term key"><b>Burn · orange</b><p>Fire damage over time. A hit against a burning target can trigger additional effects.</p></div>
+      <div class="term key"><b>Poison · dark green</b><p>Damage over time with its own status. A poisoned unit does not count as burning.</p></div>
+      <div class="term key"><b>Slow and chill</b><p>Slow reduces movement speed. A standard frost hit applies chill for 2 seconds and reduces movement by 25%. Chilled enemies can trigger cold bonuses.</p></div>
+      <div class="term key"><b>Freeze · cyan</b><p>A frost hit on a chilled target can freeze it for 1 second. That trigger starts a 6-second grace period against repeat freezes.</p></div>
+      <div class="term key"><b>Root or snare</b><p>Prevents movement. A rooted unit can still fight a target in reach. Look for the binding effect around its feet.</p></div>
+      <div class="term key"><b>Stun · white pulse</b><p>Interrupts movement and actions. A brief stun can stop an attacker even when it is already in range.</p></div>
     </div>
+  </section>
 
-    <p class="subk">Gluttony &amp; tempo</p>
+  <section class="sec"><p class="kicker">05 · Card vocabulary</p><h2>Follow a Verse between zones</h2><p class="lead">Your Scripture supplies the draw pile. The hand holds offers, the Gospel holds activated Verses and Ether holds discarded or removed cards. Card effects choose eligible targets automatically.</p>
     <div class="gloss">
-      <div class="term key"><b>Devour "N"</b><p>Discard N <b>loaded</b> Verses; for <b>each</b> one, add a <b>Devour Counter</b>. Your <b>Gain benefit</b> scales with the counter. <small>(Skittering Maw)</small></p></div>
-      <div class="term key"><b>Surge</b><p>Play an <b>additional</b> Verse this level-up — <b>cost:</b> take a <b>Negative effect</b> (a debuff). <small>(Endless Tempest)</small></p></div>
+      <div class="term key"><b>Devour</b><p>Moves the specified number of offers from the front of your hand to Ether and counts the cards consumed.</p></div>
+      <div class="term key"><b>Sacrifice</b><p>Moves a removable Verse from your Gospel into Ether and triggers sacrifice effects.</p></div>
+      <div class="term key"><b>Revive</b><p>Returns eligible Verses from Ether to the Gospel when space allows. This keyword affects cards. Unit resurrection is a separate ability.</p></div>
+      <div class="term key"><b>Seal</b><p>Protects a Gospel Verse against removal.</p></div>
+      <div class="term key"><b>Smite</b><p>As a card keyword, sends a random removable enemy Gospel Verse to Ether. A unit ability that smites an enemy uses its own targeting rules.</p></div>
+      <div class="term key"><b>Rebuke</b><p>Returns a random removable enemy Gospel Verse to its owner’s draw pile.</p></div>
+      <div class="term key"><b>Surge</b><p>Activates the first eligible held Verse for free. It needs a playable card in hand.</p></div>
+      <div class="term key"><b>Counter</b><p>Tracks a number for an effect, such as how many cards were devoured. The rule determines when to add to or use that number.</p></div>
     </div>
+  </section>
 
-    <p class="subk">Control &amp; interaction</p>
-    <div class="gloss">
-      <div class="term key"><b>Smite</b><p><b>Destroy a random</b> Verse from a <b>target opponent's Gospel</b>. <small>(Tempest / Wrath)</small></p></div>
-      <div class="term key"><b>Rebuke</b><p><b>Sanctify</b> a Verse in a <b>target player's Gospel</b> — back to their draw pool. <small>(Eternal Warden)</small></p></div>
-      <div class="term key"><b>Seal</b><p>Make a Verse <b>unremovable</b> from a Gospel. <small>(Eternal Warden)</small></p></div>
-      <div class="term key"><b>Lament</b><p><b>Swap</b> a Verse in your <b>Gospel</b> with a <b>target player's</b>.</p></div>
-      <div class="term key"><b>Absolve</b><p><b>Unlock</b> an <b>Ascend-locked</b> Slot — recover one draw. The counter to Ascend.</p></div>
-    </div>
-
-    <p class="subk">Timing &amp; conditions</p>
-    <div class="gloss">
-      <div class="term"><b>On "[event]"</b><p>Trigger binder — <code>On Level</code>, <code>On Raid</code>, <code>On Structure-Fall</code>, <code>On Kill</code>, <code>On Relic</code>. Ties Verses to the raid loop.</p></div>
-      <div class="term"><b>While "[condition]"</b><p><b>Continuous</b> — active only while the condition holds.</p></div>
-      <div class="term"><b>Threshold "N"</b><p>Effect switches on once a counter/level reaches <b>N</b>.</p></div>
-    </div>
-
-    <p class="subk">Identity &amp; build-rules</p>
-    <div class="gloss">
-      <div class="term key"><b>Zealot</b><p>Bonus <b>while every Verse</b> matches your God's Moral-Trait allow-list — rewards pure devotion.</p></div>
-    </div>
-
-    <p class="subk" style="opacity:.6">Cut — revisit post-MVP (not in launch scope)</p>
-    <div class="gloss" style="opacity:.55">
-      <div class="term"><b>Desecrate</b> <small>(Q-O)</small><p>A target Verse <b>loses its text</b> — strip its power. Can hollow a Gospel Verse into an <b>empty slot</b>. <em>Runtime Verse-mutation — deferred.</em></p></div>
-      <div class="term"><b>Synchronize</b> <small>(Q-O)</small><p><b>Combine two</b> Verses in your <b>Gospel</b> into one. <em>Runtime Verse-mutation — deferred.</em></p></div>
-      <div class="term"><b>Corrupt / Redeem</b> <small>(Q-P)</small><p><b>Flip</b> a target's <b>Moral Trait</b> along a sin↔virtue pair (Villains <b>Corrupt</b>; Heroes <b>Redeem</b>). <em>Runtime trait warfare + legality re-eval — deferred.</em></p></div>
-      <div class="term"><b>Relic</b> <small>(Ordain, Q-K)</small><p>A Verse that <b>overrides singleton</b> — you may run <b>duplicates</b> of it. <em>Breaks absolute singleton — scoped out.</em></p></div>
-    </div>
-    <p class="note"><code>Gain benefit</code>, <code>"N"</code>, <code>"[event]"</code> are <b>parameters</b> Gods and Verses rewrite. Every keyword is authored as <b>data</b> (no bespoke per-Verse code) — see the engineering brief <code>briefs/verse-keyword-engine.md</code>.</p>
-  </div>
-
-  <!-- D. PLAYER STRUCTURE / THE SWITCH -->
-  <div class="sec">
-    <p class="kicker">Player structure · resolution</p>
-    <h2>🔀 How a level-up resolves (Slots &amp; the switch)</h2>
-    <p class="lead">Every level-up flows through the same four beats. <b>Loading needs Slots</b>, and
-      <b>Ascend</b> is how you trade Slots for power.</p>
-
-    <div class="flow">
-      <div class="fstep"><span class="num">STEP 1</span><b>Buy a level, claim its draw</b><p>Spend your faction's currency, then claim the available draw during Prep or Invade.</p></div>
-      <div class="fstep"><span class="num">STEP 2</span><b>Load</b><p>Verses fill your Slots (draw / discard / next).</p></div>
-      <div class="fstep"><span class="num">STEP 3</span><b>Interaction</b><p>You choose — <i>if</i> the rule gives you a choice.</p></div>
-      <div class="fstep"><span class="num">STEP 4</span><b>Activation</b><p>Kept Verse(s) resolve into your <b>Gospel</b> (max 6); discards fall to <b>Ether</b>.</p></div>
-    </div>
-
-    <div class="example">
-      <b>Worked example.</b> A rule says: <code>Discard "two"</code>, then <code>Activate "Next" "one"</code> from Scripture.
-      Here the <b>Load</b> step <i>is</i> the discard (2 Slots used), there’s <b>no interaction</b>, and activation comes off your Scripture.
-      <br>· <b>2 Slots</b> → discard 2, activate the next.
-      <br>· <b>Ascend one Slot</b> → only 1 left → discard 1, activate the next.
-      <br>· <b>Ascend both</b> → no discard → just activate from Scripture.
-    </div>
-    <p class="note">When every Slot is locked by Ascend you can no longer hand-load Verses (no selecting) — but effects that <b>Activate Next</b> or fire <b>from Scripture</b> still happen.</p>
-  </div>
-
-  <!-- E. GODS: RULES + HIERARCHY + PANTHEONS -->
-  <div class="sec">
-    <p class="kicker">Gods · rules &amp; identity</p>
-    <h2>⛩️ God Rules and the Pantheons</h2>
-    <p class="lead">Your Character locks in your <b>God</b>. Gods do two things mechanically:
-      they <b>rewrite the glossary words</b> (their own rules text), and they add <b>God Rules</b>
-      — modifiers that feed the <i>same</i> calculator your Verses use. God Rules can also change
-      what your Scripture may contain (singleton overrides, allowed audiences). Gods sit
-      <b>above</b> Verses in the hierarchy: <b>God Rule &gt; Verse rule &gt; standard rule.</b>
-      <span class="q">❓ confirm precedence order</span></p>
-
-    <div class="pantheons">
-      <div class="pan hero box">
-        <h3>🦸 Hero Pantheon — “they preach virtue, they harvest heroes”</h3>
-        <div class="god"><b>The Radiant Judge</b> — <i>“Only obedience has value.”</i><small>Individuality is sinful.</small></div>
-        <div class="god"><b>The Golden Shepherd</b> — <i>“All belongs to the faithful.”</i><small>Generosity becomes confiscation &amp; tithes.</small></div>
-        <div class="god"><b>The Eternal Warden</b> — <i>“Excess breeds corruption.”</i><small>Security through control; every pleasure monitored.</small></div>
-        <div class="god"><b>The Sacred Banner</b> — <i>“Work is worship.”</i><small>Unity through conformity; endless labor.</small></div>
-        <div class="god"><b>The Ivory Witness</b> — <i>“Mercy is correction.”</i><small>Truth by authority; cruelty “for your own good.”</small></div>
-        <div class="god"><b>The Saint of Sacrifice</b> — <i>“Purity above desire.”</i><small>Suffering is holy; suppresses love &amp; freedom.</small></div>
-        <div class="god"><b>The Silent Martyr</b> — <i>“Endure. Question nothing.”</i><small>Suffering celebrated instead of solved.</small></div>
-      </div>
-      <div class="pan villain box">
-        <h3>🦹 Villain Pantheon — “they preach freedom, they harvest villains”</h3>
-        <div class="god"><b>The Skittering Maw</b> — <i>“The universe exists to be consumed.”</i><small>Hunger creates greatness.</small></div>
-        <div class="god"><b>The Endless Tempest</b> — <i>“Anger is honesty.”</i><small>Freedom through destruction.</small></div>
-        <div class="god"><b>The Queen of Excess</b> — <i>“Take what you can earn.”</i><small>Ownership is proof of strength.</small></div>
-        <div class="god"><b>The Laughing Ruin</b> — <i>“Rest is the reward of freedom.”</i><small>Refuse labor imposed by others.</small></div>
-        <div class="god"><b>The Horned Tyrant</b> — <i>“Demand the world acknowledge your worth.”</i><small>Greatness never apologizes.</small></div>
-        <div class="god"><b>The Whisper Eye</b> — <i>“If another has it, surpass them.”</i><small>Secrets are power; envy fuels ambition.</small></div>
-        <div class="god"><b>The Crimson Fool</b> — <i>“Life is meant to be experienced.”</i><small>Passion in all forms is sacred.</small></div>
-      </div>
-    </div>
-
-    <h3 style="margin-top:22px">⚔️ Launch God Rules — the 4 playable Gods</h3>
-    <p class="lead">The vertical slice ships <b>4 of the 14 Gods</b>. Each adds one <b>God Rule</b> —
-      a modifier that feeds the <i>same</i> calculator as your Verses (God Rule &gt; Verse rule &gt;
-      standard). Shared cadence knob: <b>“every 3 Levels.”</b></p>
-    <div class="grid g2">
-      <div class="box"><h3 style="color:var(--villain)">🦹 The Skittering Maw — <i>Insatiable</i></h3>
-        <p><b>+1 to ALL stats</b> per <b>Devour Counter</b> you hold; you <b>may Devour every 3 Levels</b>.
-        <small>(Counters are permanent, so the reward is the scaling all-stat swell.)</small></p></div>
-      <div class="box"><h3 style="color:var(--villain)">🦹 The Endless Tempest — <i>Overwhelm</i></h3>
-        <p>Every <b>3 Levels</b> you may <b>Surge</b> (Activate an extra Verse); you <b>start with 2 Load
-        zones</b> instead of 3. <small>(Tempo now, one fewer draw all match.)</small></p></div>
-      <div class="box"><h3 style="color:var(--hero)">🦸 The Eternal Warden — <i>Equilibrium</i></h3>
-        <p>All player stats are <b>capped at 3&times; Level</b>; every <b>3 Levels</b>, <b>Seal</b> a
-        target player’s Gospel Verse. <small>(Anti-scaling control — the Maw’s foil.)</small></p></div>
-      <div class="box"><h3 style="color:var(--hero)">🦸 The Saint of Sacrifice — <i>Martyrdom</i></h3>
-        <p>When a Verse enters <b>Ether</b>, gain <b>+1 to a stat</b>; every <b>3 Levels</b> <b>Revive</b>
-        a Verse from Ether and <b>Sanctify</b> it. <small>(Loss becomes fuel.)</small></p></div>
-    </div>
-    <p class="note"><b>Self-balancing rule (all Verses):</b> a Verse’s drawback <b>scales with its
-      payoff</b> and is tied to the same mechanic. <b>Divine</b> and <b>Sacred</b> Verses are
-      <b>text-first</b> — they carry no raw +/- stats; their entire cost lives in the rules text as a
-      <i>scaling</i> penalty. <b>Divine</b> Verses are the most powerful <i>and</i> the most punishing,
-      so you build a Scripture to counter your own bombs. The intended feeling: <i>“this makes me OP,
-      but MAN I need to counteract the crazy negative.”</i> <b>Sacred</b> carries a lighter scaling
-      cost; <b>Doctrine/Standard</b> keep simple fixed +/- stat trade-offs.</p>
-
-    <p class="note">Lore hook (the joke): both pantheons feed on the souls of champions. Heroes purge dungeons, Villains slay champions — both sides celebrate, both fatten the same gods. Each God accepts only Verses of its favored <b>Moral Traits</b> (plus <b>Neutral</b> and its own <b>God-Locked</b> Verses) — see <i>Building a Scripture → Verse filters</i>.</p>
-  </div>
-
-  <!-- F. GOLD, RESONITE, LEVEL -->
-  <div class="sec">
-    <p class="kicker">Progression</p>
-    <h2>⬆️ Gold, Resonite &amp; what “Level” means</h2>
-    <p class="lead"><b>Approved RR progression, September 13, 2026:</b> start at <b>level 1</b>
-      with <b>no free starting draw</b>; maximum <b>level 10</b>. Both factions buy levels.
-      Each successful level purchase grants one standard draw to claim: normally <b>draw 3,
-      select 1, discard 2 to Ether</b>, subject to authored God/Verse exceptions.
-      Nine level-ups provide nine standard draw opportunities. God milestones occur at <b>levels 3, 6 and 9</b>.</p>
-
-    <table class="eco">
-      <tr><th>Side</th><th>What you earn</th><th>How you earn it</th><th>How you level</th></tr>
-      <tr>
-        <td><span class="side-h">🦸 Heroes</span></td>
-        <td><b>Gold</b></td>
-        <td>Market trading and eligible Villain Minion kills</td>
-        <td><b>Buy</b> levels by spending Gold</td>
-      </tr>
-      <tr>
-        <td><span class="side-v">🦹 Villains</span></td>
-        <td><b>Resonite</b></td>
-        <td>Digging, Hero Minion kills and Hero structure destruction; permitted Altar conversion remains</td>
-        <td><b>Buy</b> levels by spending Resonite from the same stash used for other purchases</td>
-      </tr>
-    </table>
-    <p class="note">Resonite is the Villain's Gold-equivalent <b>spendable currency</b>, not renamed XP.
-      There is <b>no separate Villain XP track</b>, no automatic level from collection, and no lifetime-earned threshold.
-      A successful purchase debits the price and grants the level/draw once; insufficient funds or duplicate requests
-      must not grant a level or draw. Other Resonite purchases compete for that same balance.</p>
-    <table class="eco">
-      <tr><th>Reached level</th><th>Hero Gold cost</th><th>Villain Resonite cost</th></tr>
-      <tr><td>2</td><td>6</td><td>10</td></tr>
-      <tr><td>3</td><td>8</td><td>15</td></tr>
-      <tr><td>4</td><td>10</td><td>20</td></tr>
-      <tr><td>5</td><td>12</td><td>25</td></tr>
-      <tr><td>6</td><td>14</td><td>30</td></tr>
-      <tr><td>7</td><td>16</td><td>35</td></tr>
-      <tr><td>8</td><td>18</td><td>40</td></tr>
-      <tr><td>9</td><td>20</td><td>45</td></tr>
-      <tr><td>10</td><td>22</td><td>50</td></tr>
-      <tr><th>Total spent on levels</th><th>126</th><th>270</th></tr>
-    </table>
-    <p class="note">These are <b>per-purchase costs</b>, not earned-resource thresholds.
-      For advance <code>n = 1..9</code>, Hero cost is <code>4 + 2n</code> Gold and Villain cost is
-      <code>5 + 5n</code> Resonite. Spending elsewhere increases how much you must collect to afford all levels.</p>
-    <p class="note"><b>Claim flow:</b> click an available draw during active Prep or Invade.
-      Closing and reopening retains the same offer; select a Verse before claiming another standard draw.
-      Effects apply immediately; choices remain available after Devotee death with legal targets.
-      Neither opening nor selecting pauses the simulation, opponent or timer.</p>
-    <p class="note"><b>Still open:</b> Resonite payout amounts and repeat eligibility, detailed God/stat rules,
-      milestone choice handling, exhaustion and card-resolution policies. Keep the approved one-Resonite
-      hit/four-blank digging bag; this change does not approve extra guaranteed digging income, sum old
-      XP and Resonite rewards, or convert upgrade XP into a Resonite rebate.
-      Existing unresolved keyword/God descriptions are not blanket approval of PE's proposed resolutions.</p>
-  </div>
-
-  <div class="buildbar">
-    🔧 <b>Historical DR build snapshot — not current RR implementation evidence:</b>
-    the following earlier claims were not re-verified for this update and do not establish Rival Rites gate completion.
-    The shared <b>calculator</b> and the Hero <b>buy-a-Verse</b> path were reported built &amp; tested.
-    The <b>keyword engine</b> (Draw/Choose/Discard/Sanctify/Reverent/Ascend), the <b>Slot</b> system, <b>God Rules</b>,
-    and authored <b>Verses &amp; Gods</b> were reported designed but <b>not yet in code</b> at that earlier snapshot.
-  </div>
-
-  <footer>Moderate view · go lighter with the <a href="simple.html">simple view</a> or deeper with the <a href="outline.html">technical view</a>. <span class="q">❓</span> tags mark things for you to confirm or fill in.</footer>
+  <footer><a href="simple.html">First match guide</a> · <a href="scrolls.html">Browse Verses</a></footer>
 </div>
 </body>
 </html>

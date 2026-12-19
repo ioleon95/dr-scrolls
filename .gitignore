@@ -2,3 +2,6 @@ __pycache__/
 *.py[cod]
 *.bak-*
 verses.json
+card-art.json
+Verse Creator.html
+previous-catalog.json

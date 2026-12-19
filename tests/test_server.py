@@ -13,7 +13,7 @@ import server
 
 
 def catalog(name="Sample"):
-    return {"_meta": {"gods": {}}, "verses": [{"id": "TEST-01", "name": name, "text": "+1 ATK.", "catch": "-1 DEF.",
+    return {"_meta": {"gods": {}}, "verses": [{"id": "TEST-01", "name": name, "text": "+1 ATK.",
             "runtime": {key: [] for key in server.RUNTIME_ARRAYS}}]}
 
 
@@ -54,13 +54,75 @@ class CatalogServerTests(unittest.TestCase):
         self.assertEqual(status, 200)
         return headers["ETag"]
 
-    def test_benefit_and_catch_are_required(self):
-        for field in ("text", "catch"):
+    def test_private_card_art_requires_catalog_access(self):
+        data = self.root / "data"
+        data.mkdir(exist_ok=True)
+        (data / "card-art.json").write_text('{"frames":{}}')
+        self.assertEqual(self.request(path="/api/card-art", auth=False)[0], 401)
+        self.assertEqual(self.request(path="/data/card-art.json")[0], 404)
+        status, _, body = self.request(path="/api/card-art")
+        self.assertEqual((status, json.loads(body)), (200, {"frames": {}}))
+
+    def test_single_benefit_with_keyword_and_engine_policy(self):
+        data = catalog()
+        verse = data["verses"][0]
+        runtime = verse["runtime"]
+        runtime["realmEffects"] = [{"op": "HealAllies", "amount": 4}]
+        runtime["keywords"] = [{"action": "Devour", "hook": "on-gospel-enter", "intParam": 2, "floatParam": 0}]
+        runtime["enginePolicies"] = [{"op": "DenyCounterGain", "target": "self"}]
+        self.assertEqual(self.request("PUT", data=data, headers={"If-None-Match": "*"})[0], 200)
+        for key, bad in (("realmEffects", runtime["realmEffects"] + [{"op": "SpendCurrency", "amount": 10}]),
+                         ("realmEffects", [{"op": "HealAllies", "amount": False}]),
+                         ("realmEffects", [{"op": "SpawnResourceOozes", "amount": 1}]),
+                         ("keywords", [{"action": "ApplyStatModifier"}]),
+                         ("conditionalModifiers", [{"mode": "condition"}]),
+                         ("modifiers", [{"stat": "ATK"}])):
+            with self.subTest(key=key, bad=bad):
+                invalid = copy.deepcopy(data)
+                invalid["verses"][0]["runtime"][key] = bad
+                with self.assertRaises(ValueError):
+                    server.validate_catalog(invalid)
+
+    def test_benefit_is_required(self):
+        for field in ("text",):
             for value in (None, "", "   "):
                 data = catalog()
                 data["verses"][0][field] = value
                 self.assertEqual(self.request("PUT", data=data, headers={"If-None-Match": "*"})[0], 400)
         self.assertFalse(server.os.path.exists(server.DATA_FILE))
+
+    def test_companions_are_authenticated_pinned_and_revision_checked(self):
+        for path, (filename, _) in server.COMPANIONS.items():
+            data = {"test": "release"}
+            raw = json.dumps(data).encode()
+            headers = {"If-None-Match": "*"}
+            with patch.dict(server.COMPANIONS, {path:(filename, server.hashlib.sha256(raw).hexdigest())}):
+                self.assertEqual(self.request("PUT", path, data, headers, auth=False)[0], 401)
+                self.assertEqual(self.request("PUT", path, {}, headers)[0], 400)
+                self.assertEqual(self.request("PUT", path, data)[0], 428)
+                self.assertEqual(self.request("PUT", path, data, headers)[0], 200)
+                self.assertEqual(self.request("PUT", path, data, headers)[0], 412)
+                self.assertEqual(self.request(path=path)[2], raw)
+                with patch.object(server, "AUTH_TOKEN", ""):
+                    self.assertEqual(self.request(path=path)[0], 401)
+                    self.assertEqual(self.request("PUT", path, data, headers)[0], 401)
+        self.assertEqual(self.request()[0], 404)
+
+    def test_private_reference(self):
+        data = self.root / "data"
+        data.mkdir(exist_ok=True)
+        (data / "reference.json").write_text('[]')
+        self.assertEqual(self.request(path="/api/reference", auth=False)[0], 401)
+        self.assertEqual(self.request(path="/reference.json")[0], 404)
+        self.assertEqual(self.request(path="/api/reference")[2], b"[]")
+
+    def test_retired_schema_cannot_overwrite(self):
+        etag = self.seed()
+        for fields in ({"catch": "Discard"}, {"runtime": {**catalog()["verses"][0]["runtime"], "realmEffects": [{"op":"SpendFavor","amount":1}]}}):
+            invalid = catalog()
+            invalid["verses"][0].update(fields)
+            self.assertEqual(self.request("PUT", data=invalid, headers={"If-Match":etag})[0], 400)
+            self.assertEqual(self.request()[1]["ETag"], etag)
 
     def test_create_read_head_and_exact_revision(self):
         self.assertEqual(self.request()[0], 404)

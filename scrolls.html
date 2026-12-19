@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Scrolls" />
 <link rel="apple-touch-icon" href="icon.svg" />
 <link rel="manifest" href="manifest.webmanifest" />
-<title>Dungeon Rivals — Neutral Scrolls</title>
+<title>Rival Rites — Verse Creator</title>
 <style>
   :root{
     --bg:#0a0c10; --bg2:#0e1116; --stone:#171a20; --stone2:#1e232b; --stoneTop:#2a3038;
@@ -102,87 +102,32 @@
 
   .count{font-size:12.5px;color:var(--faint);margin:0 0 12px;}
 
-  /* scroll grid */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px;}
-
-  .scroll{position:relative;background:
-      linear-gradient(180deg,var(--stoneTop) 0, var(--stone2) 14%, var(--stone) 100%);
-    border:1px solid var(--line);border-radius:14px 14px 12px 12px;
-    box-shadow:var(--shadow), inset 0 1px 0 #ffffff0a;
-    padding:0 0 14px;overflow:hidden;cursor:pointer;transition:transform .12s ease, box-shadow .2s ease, border-color .2s ease, filter .2s ease;}
-  .scroll::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-    background:radial-gradient(120% 60% at 50% -10%, #ffffff08, transparent 60%);}
-  .scroll:hover{transform:translateY(-3px);border-color:var(--line2);
-    box-shadow:0 16px 36px #000b, 0 0 22px #ff8a2a1f;}
-  .scroll.in{filter:grayscale(1) brightness(.6);border-color:#484d54 !important;
-    box-shadow:0 8px 20px #000a, inset 0 0 0 1px #ffffff08 !important;}
-  .scroll.in:hover{transform:translateY(-2px);filter:grayscale(1) brightness(.68);}
-  /* "Inscribed" corner badge (top-left; edit button lives top-right) */
-  .inmark{position:absolute;left:8px;top:8px;z-index:4;display:none;
-    font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
-    color:#e6ebf1;background:#1b1e24;border:1px solid #5a616c;border-radius:6px;padding:3px 8px;}
-  .scroll.in .inmark{display:inline-block;}
-  /* Doctrine = green */
-  .scroll.doctrine .rband{background:linear-gradient(90deg,#10241a,#173a28);}
-  .scroll.doctrine.in{border-color:#2f7d4a;box-shadow:0 12px 30px #000b, 0 0 22px #37c46b44;}
-
-  /* Standard = grey (base) */
-  .rband{display:flex;align-items:center;gap:8px;padding:8px 12px;
-    background:linear-gradient(90deg,#1a1d22,#2a2f37);border-bottom:1px solid #00000055;}
-  .rband .glyph{font-size:17px;color:#c3cbd6;text-shadow:0 0 12px #9aa2ad;flex:0 0 auto;}
-  .scroll.doctrine .rband .glyph{color:#9fe6b8;text-shadow:0 0 12px #37c46b;}
-  .rband .tier{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#c3cbd6;font-weight:700;}
-  .scroll.doctrine .rband .tier{color:#c7f0d5;}
-  .rband .pwr{margin-left:auto;display:flex;align-items:center;gap:5px;font-weight:800;font-size:13px;color:#dfe5ec;}
-  .rband .pwr .gem{width:14px;height:14px;border-radius:50%;
-    background:radial-gradient(circle at 35% 30%, #e8edf2, #9aa2ad 55%, #3a3f46);
-    box-shadow:0 0 10px #9aa2ad;display:inline-block;}
-  .scroll.doctrine .rband .pwr{color:#d9f5e2;}
-  .scroll.doctrine .rband .pwr .gem{background:radial-gradient(circle at 35% 30%, #d8ffe6, #37c46b 55%, #10402a);box-shadow:0 0 10px #37c46b;}
-  /* Sacred = purple */
-  .scroll.sacred .rband{background:linear-gradient(90deg,#221338,#331d50);}
-  .scroll.sacred.in{border-color:#6a4a86;box-shadow:0 12px 30px #000b, 0 0 22px #9a6bd644;}
-  .scroll.sacred .rband .glyph{color:#d3aef0;text-shadow:0 0 12px #9a6bd6;}
-  .scroll.sacred .rband .tier{color:#e2cdf5;}
-  .scroll.sacred .rband .pwr{color:#efd9ff;}
-  .scroll.sacred .rband .pwr .gem{background:radial-gradient(circle at 35% 30%, #f0d8ff, #a06bd6 55%, #3d2060);box-shadow:0 0 10px #9a6bd6;}
-  /* Divine = golden */
-  .scroll.divine{border-color:#6b4a1e;}
-  .scroll.divine .rband{background:linear-gradient(90deg,#3a2a0c,#5a4212);}
-  .scroll.divine.in{border-color:#b0862a;box-shadow:0 12px 30px #000b, 0 0 24px #ffc46b55;}
-  .scroll.divine .rband .glyph{color:#ffe6a8;text-shadow:0 0 14px #ffc46b;}
-  .scroll.divine .rband .tier{color:#ffe9be;}
-  .scroll.divine .rband .pwr{color:#fff0d0;}
-  .scroll.divine .rband .pwr .gem{background:radial-gradient(circle at 35% 30%, #fff0c8, #f0b23a 55%, #5a3f08);box-shadow:0 0 12px #ffc46b;}
-  /* rules text + keyword/god tags */
-  .rtext{font-size:12.5px;line-height:1.5;color:#e8dcc4;background:#00000030;border:1px solid var(--line);
-    border-left:3px solid #ffd47966;border-radius:8px;padding:8px 10px;margin:0 0 9px;}
-  .rtext b{color:#ffd479;}
-  .kws{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px;}
-  .kw{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#ffd479;
-    border:1px solid #6b5320;background:#2a220f;border-radius:5px;padding:2px 6px;font-weight:700;}
-  .godtag{font-size:10.5px;letter-spacing:.05em;color:#c9a9e0;border:1px solid #4a3760;
-    border-radius:6px;padding:2px 7px;}
-
-  .body{padding:12px 14px 0;}
-  .vname{font-size:16.5px;font-weight:700;margin:0 0 8px;color:#f3ecdc;letter-spacing:.01em;}
-  .fx{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
-  .eff{font-size:12.5px;font-weight:700;border-radius:7px;padding:3px 8px;border:1px solid;display:inline-flex;gap:4px;align-items:center;}
-  .eff.good{color:#bff3c8;background:#0f2417;border-color:#265f38;}
-  .eff.bad{color:#ffc2b6;background:#2a1512;border-color:#6a2b25;}
-  .eff .s{opacity:.72;font-weight:600;}
-  .flavor{font-style:italic;color:var(--soft);font-size:13px;line-height:1.45;
-    border-top:1px dashed var(--line);padding-top:9px;margin:2px 0 12px;}
-  .foot{display:flex;align-items:center;gap:8px;padding:0 14px;}
-  .fac{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
-    border:1px solid var(--line);border-radius:6px;padding:2px 7px;}
-  .inscribe{margin-left:auto;cursor:pointer;font-size:12.5px;font-weight:700;
-    padding:7px 14px;border-radius:9px;border:1px solid #6b4a1e;
-    background:linear-gradient(180deg,#3a2a12,#241a0c);color:var(--ember2);}
-  .inscribe:hover{box-shadow:0 0 14px #ff8a2a44;}
-  .scroll.in .inscribe{background:#0f2417;border-color:#265f38;color:#9ff0ad;}
-  .empty{grid-column:1/-1;text-align:center;color:var(--faint);padding:40px;font-style:italic;}
-
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:24px 18px;align-items:start}
+  .scripture-panel{margin:12px 0 24px;border-block:1px solid var(--line);padding:12px 0}
+  summary{cursor:pointer;color:var(--ink)}
+  .scripture-panel[open] summary{margin-bottom:18px}
+  .scroll{min-width:0;container-type:inline-size}
+  .verse-face{position:relative;aspect-ratio:600/820;color:#28170d;isolation:isolate;font-family:Georgia,serif}
+  .verse-face::before{position:absolute;inset:1% 2% 2%;content:"";z-index:-2;background:#cba980;border-radius:6%}
+  .verse-frame{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+  .verse-title,.verse-art,.verse-power,.verse-benefit,.verse-flavor,.trait-icons{position:absolute;margin:0}
+  .verse-title{left:20%;right:12%;top:5.6%;height:10%;display:grid;place-content:center;font-size:5.3cqw;line-height:1.04;text-align:center;text-wrap:balance}
+  .verse-power{left:6%;top:6%;width:13%;height:9.7%;display:grid;place-items:center;font:bold 7cqw Georgia;color:#fff5dc;text-shadow:0 1px 3px #240c00,0 0 4px #000}
+  .verse-art{top:16%;left:17%;width:66%;height:23%;object-fit:contain}
+  .trait-icons{right:8%;top:17%;display:grid;gap:3px}
+  .trait-icons img{width:8cqw;height:8cqw;object-fit:contain}
+  .trait-icons span{font-size:3.5cqw}
+  .verse-benefit{left:11%;right:10%;font-size:4.45cqw;font-weight:600;line-height:1.15;overflow:auto}
+  .verse-benefit{top:49%;height:32%}
+  .verse-flavor{left:11%;right:10%;top:85%;height:9%;overflow:auto;font:italic 3.65cqw/1.15 Georgia,serif;text-align:center}
+  .sr-only,.has-frame .rule-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .rule-label{display:block;font-size:.85em}.verse-actions{display:flex;gap:8px;align-items:center;padding:5px 3px;flex-wrap:wrap}
+  .verse-actions small{flex:1;color:var(--soft);font-size:12px}
+  .verse-actions button{cursor:pointer;color:var(--ink);background:var(--stone);border:1px solid var(--line2);border-radius:6px;padding:7px 10px}
+  .verse-actions button[aria-pressed=true]{color:var(--good);border-color:var(--good)}
+  .empty{grid-column:1/-1;text-align:center;color:var(--soft);padding:30px}
+  .sheet fieldset{border:1px solid var(--line2);border-radius:8px;padding:14px;display:grid;gap:6px;margin:12px 0}
+  .sheet legend{color:var(--ember2);padding:0 6px}
   /* god selector panel */
   .gods-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:6px 0 12px;}
   .gods-h h2{font-size:15.5px;margin:0;color:#f3ecdc;letter-spacing:.02em;}
@@ -254,12 +199,7 @@
     box-shadow:0 12px 30px #000a, 0 0 22px #ff8a2a88;}
   .newverse:hover{filter:brightness(1.08);transform:translateY(-2px);}
 
-  .scroll .editbtn{position:absolute;top:8px;right:8px;z-index:3;cursor:pointer;
-    width:26px;height:26px;line-height:24px;text-align:center;border-radius:8px;
-    border:1px solid var(--line2);background:#0d1016cc;color:var(--soft);font-size:13px;opacity:.55;transition:opacity .15s;}
-  .scroll{position:relative;}
-  .scroll:hover .editbtn{opacity:1;}
-  .scroll .editbtn:hover{color:var(--ember2);border-color:var(--ember);}
+
   .godcard .gedit{position:absolute;top:10px;right:10px;z-index:3;cursor:pointer;
     width:24px;height:24px;line-height:22px;text-align:center;border-radius:7px;
     border:1px solid var(--line2);background:#0d1016cc;color:var(--soft);font-size:12px;opacity:.55;transition:opacity .15s;}
@@ -326,8 +266,8 @@
 <div class="sky" id="sky"></div>
 <div class="wrap">
   <header class="top">
-    <h1><span class="rune">&#5792;</span> Scripture Scrolls <span class="rune">&#5809;</span></h1>
-    <p class="sub">100 Verses &mdash; the shared <em>Neutral</em> rite plus each God&rsquo;s signature Scrolls. Choose a God, then inscribe your Scripture.</p>
+    <h1>Verse Creator</h1>
+    <p class="sub">Rival Rites</p>
   </header>
 
   <div class="modebar">
@@ -337,33 +277,9 @@
     <a class="on" href="scrolls.html">&#129535; Scrolls</a>
   </div>
 
-  <!-- god selector -->
-  <div class="gods-h">
-    <h2>&#9911; Choose your God</h2>
-    <span class="hint">A Scripture runs Neutral Verses + <b>one</b> God&rsquo;s Verses. Pick a God to filter the Scrolls to the Verses they <b>can inscribe</b> (Neutral + their Moral-Trait Verses) and read their <b>God Rule</b>. Click again to clear.</span>
-  </div>
-  <div class="godcarousel">
-    <button class="carArrow prev" id="gPrev" type="button" aria-label="Previous God">&#8249;</button>
-    <div class="gods" id="gods"></div>
-    <button class="carArrow next" id="gNext" type="button" aria-label="Next God">&#8250;</button>
-  </div>
-  <div class="cardots" id="cardots"></div>
-
-  <!-- budget altar -->
-  <div class="altar">
-    <div class="stat"><span class="k">Verses</span><span class="v" id="vCount">0<small>/30 min</small></span></div>
-    <div class="divider"></div>
-    <div class="powerbar">
-      <div class="track"><div class="fill" id="pFill"></div></div>
-      <div class="lab"><span>Power</span><span id="pText">0 / 60</span></div>
-    </div>
-    <div class="verdict no" id="verdict">&mdash;</div>
-    <div class="why" id="why"></div>
-  </div>
-
   <!-- authoring toolbar -->
   <div class="forgebar">
-    <div class="fbtn primary" id="newVerse">✦ New Verse</div>
+    <button class="fbtn primary" type="button" id="newVerse">✦ New Verse</button>
     <div class="fbtn primary" id="newGod">☉ New God</div>
     <div class="fbtn" id="expJs">⬇ Export verses.js</div>
     <div class="fbtn" id="expJson">⬇ Export verses.json</div>
@@ -376,23 +292,53 @@
   </div>
   <div class="vmsg" id="nasStatus" role="status" aria-live="polite" style="display:none"></div>
 
+  <details class="scripture-panel"><summary>Rules &amp; keywords</summary>
+    <p>Choose at least 10 different Verses for up to 60 Power, including at most one Divine. Neutral cards fit any God. Other cards need the same faction and at least one shared moral trait. The builder checks the selected God or looks for a compatible current devotee. Ownership is checked in game.</p>
+    <p><b>Unit effects</b> · Burn and Poison deal damage over time. Chill and Slow reduce movement. Freeze and Stun stop movement and attacks. Root is a snare that holds a unit in place. Status searches include defenses and bonuses against affected targets.</p>
+    <p><b>Verse actions</b> · Seal protects an active Verse. Sacrifice moves a Verse from Gospel to Ether. Revive brings one back. Devour consumes offered cards and adds to the Devour counter. CounterAdd increases a counter directly. Surge grants a bonus activation.</p>
+    <p><b>Disruption</b> · Smite sends an eligible enemy Gospel card to Ether. Rebuke returns it to the opponent’s deck. These actions target cards. A unit ability with a similar name follows its own rules text.</p>
+  </details>
+  <details class="scripture-panel"><summary>Scripture builder</summary>
+  <!-- god selector -->
+  <div class="gods-h">
+    <h2>&#9911; Choose your God</h2>
+    <span class="hint">Pick a God to see Neutral Verses and same-faction Verses sharing at least one favored trait. Counts cover the editable catalog only.</span>
+  </div>
+  <div class="godcarousel">
+    <button class="carArrow prev" id="gPrev" type="button" aria-label="Previous God">&#8249;</button>
+    <div class="gods" id="gods"></div>
+    <button class="carArrow next" id="gNext" type="button" aria-label="Next God">&#8250;</button>
+  </div>
+  <div class="cardots" id="cardots"></div>
+
+  <!-- budget altar -->
+  <div class="altar">
+    <div class="stat"><span class="k">Verses</span><span class="v" id="vCount">0<small>/10 min</small></span></div>
+    <div class="divider"></div>
+    <div class="powerbar">
+      <div class="track"><div class="fill" id="pFill"></div></div>
+      <div class="lab"><span>Power</span><span id="pText">0 / 60</span></div>
+    </div>
+    <div class="verdict no" id="verdict">&mdash;</div>
+    <div class="why" id="why"></div>
+  </div>
+
+  </details>
+
   <!-- filters -->
   <div class="filters">
-    <div class="search"><input id="q" type="text" placeholder="Search a Verse by name or flavor&hellip;" /></div>
+    <div class="search"><input id="q" type="text" placeholder="Search names, rules or flavor&hellip;" /></div>
     <label class="fsel"><span>Tier</span>
       <select id="fTier"><option value="all">All tiers</option><option value="Standard">Standard</option><option value="Doctrine">Doctrine</option><option value="Sacred">Sacred</option><option value="Divine">Divine</option></select>
     </label>
     <label class="fsel"><span>God</span>
       <select id="fGod"><option value="all">All Gods</option></select>
     </label>
-    <label class="fsel"><span>Stat</span>
-      <select id="fStat"><option value="any">Any stat</option><option value="ATK">ATK</option><option value="HP">HP</option><option value="SPD">SPD</option><option value="DEF">DEF</option><option value="ATKSPD">ATK SPD</option></select>
-    </label>
-    <label class="fsel"><span>Polarity</span>
-      <select id="fPol"><option value="any">&#177; Any</option><option value="pos">&#43; Buff</option><option value="neg">&#8722; Debuff</option></select>
-    </label>
     <label class="fsel"><span>Moral Trait</span>
       <select id="fTrait"><option value="all">All traits</option></select>
+    </label>
+    <label class="fsel"><span>Status in rules</span>
+      <select id="fStatus"><option value="all">Any status</option><option>Burn</option><option>Chill</option><option>Freeze</option><option>Stun</option><option>Slow</option><option>Root</option><option>Poison</option></select>
     </label>
     <label class="fsel"><span>Keyword</span>
       <select id="fKw"><option value="all">All keywords</option></select>
@@ -401,7 +347,7 @@
       <select id="fShow"><option value="all">All</option><option value="in">In Scripture</option><option value="out">Not inscribed</option></select>
     </label>
     <label class="fsel"><span>Sort</span>
-      <select id="sort"><option value="id">Set order</option><option value="name">Name</option><option value="power">Power</option><option value="net">Net stats</option></select>
+      <select id="sort"><option value="id">Set order</option><option value="name">Name</option><option value="power">Power</option></select>
     </label>
     <div class="btnrow">
       <div class="tbtn" id="all">Inscribe all</div>
@@ -409,6 +355,12 @@
     </div>
   </div>
 
+  <details id="nativeList" hidden style="margin:1rem 0">
+    <summary style="cursor:pointer;color:#efc67d" id="nativeCount"></summary>
+    <p>These cards come from Unreal code and stay out of JSON exports. Changes require a game build.</p>
+    <input type="search" id="nativeQuery" placeholder="Search abilities, traits or names" aria-label="Search native cards" style="width:100%;padding:.7rem">
+    <div id="nativeResults" style="max-height:45vh;overflow:auto"></div>
+  </details>
   <p class="count" id="showing"></p>
   <div class="grid" id="grid"></div>
 
@@ -419,7 +371,7 @@
   <div class="modal" id="modal">
     <div class="sheet" id="sheet">
       <h2 id="mTitle">New Verse</h2>
-      <p class="sub">Author a full Verse. Power must sit in the Tier band. <b>Stat effects are for Standard &amp; Doctrine only</b> — Sacred &amp; Divine are text-first (their power lives in the rules, rarely in +/- stats) and must carry a scaling downside (self-balancing pillar).</p>
+      <p class="sub">Choose one benefit. Power sets deck and Miracle costs. Native abilities, including status effects, run in Unreal by Verse ID. Editing their description does not change combat.</p>
 
       <div class="row2">
         <div class="fld"><label>Name</label><input id="mName" type="text" placeholder="e.g. Maw That Never Fills" /></div>
@@ -453,9 +405,29 @@
 
       <div class="fld"><label>Moral Trait(s) <span id="mTraitHint" class="locked-note"></span></label>
         <div class="chips" id="mTraits"></div>
+        <div class="locked-note" id="mEligibility" aria-live="polite"></div>
       </div>
 
-      <div class="fld"><label>Keywords</label><div class="chips" id="mKws"></div></div>
+        <fieldset><legend>Gameplay effects</legend>
+          <label for="mRealmRecipe">Realm benefit</label>
+          <select id="mRealmRecipe">
+            <option value="">None (native ability or scripted rule)</option>
+            <option value="SpawnResourceOozes">Spawn random resource Oozes</option>
+            <option value="IncreaseTileRecoveryPercent">Increase tile recovery rate (%)</option>
+            <option value="GainCurrency">Gain Gold or Resonite</option>
+            <option value="GainFavor">Gain Favor</option>
+            <option value="HealAllies">Heal allied units</option>
+          </select>
+          <label for="mRealmBenefit">Amount</label><input id="mRealmBenefit" type="number" min="1" max="100">
+        </fieldset>
+      <div class="fld"><label for="mText">Benefit</label>
+        <textarea id="mText" required placeholder="Heal each living ally for 4."></textarea>
+      </div>
+      <div class="fld"><label for="mRarity">Rarity</label><input id="mRarity" type="text" maxlength="40"></div><div class="fld"><label>Flavor</label><textarea id="mFlavor" placeholder="One evocative line."></textarea></div>
+
+      <details class="fld"><summary>Keywords, triggers and policies</summary>
+      <p>Search labels help players find a Verse. Only runtime rules and native abilities change gameplay. Import-only actions remain visible on older records.</p>
+      <div class="fld"><label>Search labels</label><div class="chips" id="mKws"></div></div>
 
       <div class="fld" id="mEffsFld"><label>Stat Effects <span class="locked-note" id="mEffsHint"></span></label>
         <div class="effrows" id="mEffs"></div>
@@ -465,25 +437,18 @@
       <div class="fld"><label>Executable Runtime Payload <span class="locked-note">schema v1; rules text is never executed</span></label>
         <div class="runtime-block"><label>Fixed modifiers</label><div id="mRuntimeMods"></div>
           <button class="addeff" id="addRuntimeMod" type="button">+ add runtime modifier</button></div>
-        <div class="runtime-block"><label>Conditional / counter-scaled modifiers</label><div id="mRuntimeConds"></div>
+        <div class="runtime-block"><label>Conditional gameplay rules</label><div id="mRuntimeConds"></div>
           <button class="addeff" id="addRuntimeCond" type="button">+ add conditional modifier</button></div>
         <div class="runtime-block"><label>Keyword actions</label><div id="mRuntimeKws"></div>
           <button class="addeff" id="addRuntimeKw" type="button">+ add runtime keyword</button></div>
       </div>
 
-      <details class="fld"><summary>Advanced runtime policies</summary>
+      <div class="fld">
         <p>These rules are preserved when editing other fields. Unreal preflight validates their supported values.</p>
+
         <label for="mStatPolicies">Stat policies (JSON array)</label><textarea id="mStatPolicies" rows="6"></textarea>
         <label for="mEnginePolicies">Engine policies (JSON array)</label><textarea id="mEnginePolicies" rows="6"></textarea>
-      </details>
-
-      <div class="fld"><label for="mText">Benefit</label>
-        <textarea id="mText" required placeholder="Gain +1 ATK per Devour Counter."></textarea>
-      </div>
-      <div class="fld"><label for="mCatch">Catch</label>
-        <textarea id="mCatch" required placeholder="Lose 1 DEF per Devour Counter."></textarea>
-      </div>
-      <div class="fld"><label>Flavor</label><textarea id="mFlavor" placeholder="One evocative line."></textarea></div>
+      </div></details>
 
       <div class="vmsg" id="mMsg"></div>
 
@@ -543,10 +508,7 @@
     </div>
   </div>
 
-  <footer>
-    100 Verses &middot; 36 Neutral core + 16 signature &times; 4 gods (Maw &middot; Tempest &middot; Warden &middot; Saint).
-    Filter by <b>God</b> to build one devotee&rsquo;s deck &mdash; Neutral + that God&rsquo;s Verses, within the <b>60</b> Power budget (min 30 Verses, singleton).
-    Pair with the <a href="moderate.html">handbook</a> for the keyword rules.
+  <footer>Scripture requires at least 10 Verses, at most 60 Power, and at most one Divine Verse.
   </footer>
 </div>
 
@@ -555,9 +517,9 @@
   <div class="sheet">
     <h2>&#9729; Sync</h2>
     <p class="sub"><b>NAS</b> keeps the shared copy of your Verses. Edits stay on this device until you click Save to NAS. Stale saves are rejected when another device has saved first. Leave the address blank when this page is served by the NAS.</p>
-    <div class="fld"><label>NAS address (blank = this server)</label><input type="text" id="nasBase" placeholder="http://192.168.68.58:8088" spellcheck="false" /></div>
+    <div class="fld"><label>NAS address (blank = this server)</label><input type="text" id="nasBase" placeholder="https://your-nas" spellcheck="false" /></div>
     <div class="fld"><label>Access token (the secret you set on the NAS)</label><input type="password" id="nasToken" placeholder="your private passphrase" autocomplete="off" spellcheck="false" /></div>
-    <p class="sub">Access tokens stay in memory until this page closes or reloads. Use your trusted NAS address; HTTP does not encrypt the connection.</p>
+    <p class="sub">Access tokens stay in memory until this page closes or reloads. Open the shared creator over HTTPS to sign in.</p>
     <div class="vmsg" id="nasMsg" style="display:none"></div>
     <div class="acts">
       <button class="save" id="nasSaveBtn">&#11014; Save to NAS</button>
@@ -597,33 +559,26 @@
   var STAT = META.stats || {ATK:"Attack",HP:"Health",SPD:"Speed",DEF:"Armor",ATKSPD:"Attack Speed"};
   var GODS = META.gods || {};
   var DISK_GODS = {}; Object.keys(GODS).forEach(function(k){ DISK_GODS[k]=GODS[k]; });
-  var GLYPHS = ["\u16A0","\u16A2","\u16A6","\u16B1","\u16B2","\u16B7","\u16BE","\u16C1","\u16C7","\u16CB","\u16D2","\u16D6","\u16DA","\u16DD","\u16DF"];
-  var MIN_VERSES = 30, MAX_POWER = 60;
+  var MIN_VERSES = 10, MAX_POWER = 60;
 
   // ===== authoring rules (mirror of dr-verse-forge lexicon: owner-locked DEC-0031-A..D) =====
   var TIER_BANDS = { Standard:[1,2], Doctrine:[2,4], Sacred:[4,6], Divine:[7,99] };
-  // DEC-0031-E: rarity removed (tiers only). Stat effects are reserved for Standard/Doctrine;
-  // Sacred/Divine are text-first (power lives in rules, rarely in +/- stats).
-  var STAT_TIERS = { Standard:true, Doctrine:true, Sacred:false, Divine:false };
-  var TIER_COLOR = { Standard:"#c3cbd6", Doctrine:"#37c46b", Sacred:"#c39bf0", Divine:"#f0c04a" };
   var SINS    = ["Pride","Greed","Lust","Envy","Gluttony","Wrath","Sloth"];
   var VIRTUES = ["Humility","Charity","Chastity","Kindness","Temperance","Patience","Diligence"];
   var TRAIT_FACTION = {};
   SINS.forEach(function(t){TRAIT_FACTION[t]="Villainous";});
   VIRTUES.forEach(function(t){TRAIT_FACTION[t]="Heroic";});
   var STAT_KEYS = ["ATK","HP","SPD","DEF","ATKSPD"];
-  var LS_KEY = "dr_verse_overrides_v1";
-  // known keyword vocabulary (DEC-0031-B) for the chip picker; edits still allow free text via rules
-  var KEYWORD_VOCAB = ["On","While","Threshold","Sanctify","Reverent","Ascend","Sacrifice","Revive",
-    "Martyr","Devour","Surge","Smite","Rebuke","Seal","Desecrate","Synchronize","Lament","Absolve",
-    "Zealot","Relic","Ordain","Corrupt","Redeem"];
+  var LS_KEY = window.RR_LOCAL_EDITION ? "rr_local_verse_drafts_v2" : "dr_verse_overrides_v2";
+  // Search labels are separate from executable actions.
+  var KEYWORD_VOCAB = ["Burn","Chill","Freeze","Stun","Slow","Root","Poison","Fire","Cold","Heal",
+    "Armor","Spawn","Resurrect","Sacrifice","Revive","Seal","Surge","Smite","Rebuke","Devour","CounterAdd"];
   var RUNTIME_SCHEMA_VERSION = 1;
   var RUNTIME_OPS = ["Additive","MultiplyAdditive","MultiplyFinal","Override"];
   var RUNTIME_MODES = ["condition","counterScaled"];
   var RUNTIME_CONDITIONS = ["GospelFull","LevelAtLeast","CounterThreshold"];
   var RUNTIME_COUNTERS = ["Devour"];
-  var RUNTIME_ACTIONS = ["Sanctify","Reverent","Ascend","Sacrifice","Revive","Martyr","Absolve",
-    "Seal","Zealot","Surge","Smite","Rebuke","Lament","Devour"];
+  var RUNTIME_ACTIONS = ["Seal","Sacrifice","Revive","Surge","Smite","Rebuke","Devour","CounterAdd"];
   var RUNTIME_HOOKS = ["on-match-start","on-draw","on-load","on-pick","on-Sanctify","on-Reverent",
     "on-Ascend","on-Sacrifice","on-discard","on-gospel-enter","on-gospel-replace","on-level-up",
     "on-gold-spend","on-kill","on-relic","on-structure-fall","on-raid","on-respawn",
@@ -652,7 +607,7 @@
   function applyOverrides(){
     // start from a fresh copy of the on-disk verses, drop deletes, apply/append upserts
     var base = (DATA.verses || []).slice();
-    var byId = {}; base.forEach(function(v){ byId[v.id]=v; });
+    var byId = Object.create(null); base.forEach(function(v){ byId[v.id]=v; });
     (OV.deletes||[]).forEach(function(id){ delete byId[id]; });
     Object.keys(OV.upserts||{}).forEach(function(id){ byId[id] = OV.upserts[id]; });
     // preserve on-disk order, then append new ids
@@ -676,15 +631,16 @@
   applyOverrides();
   applyGodOverrides();
   VERSES.forEach(function(v){ inScripture[v.id] = false; });
-  var fTier="all", fGod="all", fStat="any", fPol="any", fTrait="all", fKw="all", fShow="all", fQuery="", fSort="id";
+  var fTier="all", fGod="all", fTrait="all", fKw="all", fShow="all", fQuery="", fSort="id";
   function traitOf(v){ return (v.traits && v.traits.length) ? v.traits : ["Neutral"]; }
-  // Which Verses may be inscribed under a given God: Neutral Verses (any) + the God's own
-  // Verses (incl. God-Locked) + any Verse sharing one of the God's favored Moral Traits.
+  const devotees = new Map([["The Skittering Maw","Gusect"],["The Crimson Fool","Kama"],["The Eternal Warden","Thaddaeus"],["The Saint of Sacrifice","Yorn"]]);
+  function godLabel(name){return (devotees.has(name)?devotees.get(name)+" · ":"")+name.replace(/^The /,"");}
   function legalForGod(v, godName){
     if(godName==="all") return true;
-    var g=GODS[godName]; if(!g) return true;
-    if(!v.god && (!v.traits || !v.traits.length)) return true;   // Neutral Verse: legal under any God
-    if(v.god===godName) return true;                             // this God's own Verses
+    if(godName==="Neutral") return v.faction==="Neutral";
+    var g=GODS[godName]; if(!g) return false;
+    if(v.faction==="Neutral") return true;
+    if(v.faction!==g.faction) return false;
     var allow=g.traits||[];
     return (v.traits||[]).some(function(t){ return allow.indexOf(t)>=0; });
   }
@@ -708,101 +664,101 @@
     }
   })();
 
-  function net(v){ return v.effects.reduce(function(a,e){return a+e.value;},0); }
-  function touches(v,stat){ return v.effects.some(function(e){return e.stat===stat;}); }
-
-  function effHTML(e){
-    var good = e.value>0;
-    var sign = good ? "+" : "\u2212";
-    return '<span class="eff '+(good?"good":"bad")+'">'+sign+Math.abs(e.value)+
-           ' <span class="s">'+e.stat.replace("ATKSPD","AS")+'</span></span>';
+  let cardArt = window.RR_CARD_ART || {};
+  function part(tag, className, text){
+    const el=document.createElement(tag);
+    el.className=className;
+    if(text!=null) el.textContent=text;
+    return el;
   }
-
-  function card(v, idx){
-    var cls = "scroll "+String(v.tier).toLowerCase()+(inScripture[v.id]?" in":"");
-    var glyph = GLYPHS[idx % GLYPHS.length];
-    var effs = v.effects.slice().sort(function(a,b){return b.value-a.value;}).map(effHTML).join("");
-    function ruleLine(label, value){
-      if(!value) return "";
-      var line=document.createElement("p");
-      line.className="rtext";
-      line.textContent=label+": "+value;
-      return line.outerHTML;
+  function artImage(group,key,className,alt){
+    const src=cardArt[group]?.[key];
+    if(typeof src!=="string" || !src.startsWith("data:image/webp;base64,")) return null;
+    const img=part("img",className);
+    img.src=src; img.alt=alt; img.loading="lazy"; img.decoding="async";
+    return img;
+  }
+  function card(v){
+    const item=part("article","scroll");
+    item.dataset.id=v.id;
+    const face=part("div","verse-face");
+    const frame=artImage("frames",v.tier,"verse-frame","");
+    if(frame){face.append(frame);face.classList.add("has-frame");}
+    const title=part("h3","verse-title",v.name);
+    const cost=part("span","verse-power",v.power);
+    cost.setAttribute("aria-label","Power "+v.power);
+    face.append(title,cost);
+    const illustration=artImage("illustrations",v.name,"verse-art","");
+    if(illustration) face.append(illustration);
+    const traits=part("div","trait-icons");
+    for(const name of v.traits||[]){
+      const icon=artImage("traits",name,"",name)||part("span","",name);
+      icon.title=name; traits.append(icon);
     }
-    var rt=ruleLine("Benefit",v.text)+ruleLine("Catch",v.catch);
-    var kws = (v.keywords&&v.keywords.length)
-      ? '<div class="kws">'+v.keywords.map(function(k){return '<span class="kw">'+k+'</span>';}).join("")+'</div>' : "";
-    var godTag = v.god
-      ? '<span class="godtag" title="God">'+v.god.replace(/^The /,"")+'</span>'
-      : "";
-    return ''+
-      '<div class="'+cls+'" data-id="'+v.id+'">'+
-        '<button class="editbtn" data-edit="'+v.id+'" title="Edit this Verse">\u270E</button>'+
-        '<span class="inmark">\u2713 Inscribed</span>'+
-        '<div class="rband">'+
-          '<span class="glyph">'+glyph+'</span>'+
-          '<span class="tier">'+v.tier+'</span>'+
-          '<span class="pwr"><span class="gem"></span>'+v.power+'</span>'+
-        '</div>'+
-        '<div class="body">'+
-          '<h3 class="vname">'+v.name+'</h3>'+
-          (effs?'<div class="fx">'+effs+'</div>':"")+
-          rt + kws +
-          '<p class="flavor">&ldquo;'+v.flavor+'&rdquo;</p>'+
-        '</div>'+
-        '<div class="foot">'+
-          '<span class="fac" title="Faction">'+v.faction+'</span>'+
-          '<span class="ttag" title="Moral Trait">'+traitOf(v).join(", ")+'</span>'+
-          godTag+
-        '</div>'+
-      '</div>';
+    face.append(traits);
+    face.append(part("div","verse-benefit",v.text));
+    face.append(part("p","verse-flavor",v.flavor));
+    const actions=part("div","verse-actions");
+    actions.append(part("small","",[v.tier,v.god||v.faction].join(" · ")));
+    const edit=part("button","editbtn","Edit"); edit.type="button"; edit.dataset.edit=v.id;
+    edit.setAttribute("aria-label","Edit "+v.name);
+    const inscribe=part("button","inscribe",inScripture[v.id]?"Inscribed":"Inscribe");
+    inscribe.type="button"; inscribe.setAttribute("aria-pressed",String(!!inScripture[v.id]));
+    actions.append(edit,inscribe); item.append(face,actions);
+    return item;
   }
 
+  var fStatus="all";
+  // Includes defenses and payoffs as well as sources. Never infer executable effects.
+  const statusMentions={Burn:/\bburn/i,Chill:/\bchill/i,Freeze:/\b(freez|froz)/i,Stun:/\bstun/i,Slow:/\bslow/i,Root:/\b(root|snar)/i,Poison:/\bpoison/i};
+  function searchKeywords(v){
+    const mentions={...statusMentions,Fire:/\bfire\b/i,Cold:/\b(cold|frost)/i,Heal:/\bheal(s|ing|ed)?\b/i,
+      Armor:/\barmou?r\b/i,Spawn:/\bspawn/i,Resurrect:/\bresurrect/i};
+    return new Set([...(v.keywords||[]),...(v.runtime?.keywords||[]).map(k=>k.action),
+      ...Object.keys(mentions).filter(k=>mentions[k].test(v.text))]);
+  }
   function filtered(){
     var out = VERSES.filter(function(v){
       if(fTier!=="all" && v.tier!==fTier) return false;
       if(fGod!=="all" && !legalForGod(v, fGod)) return false;
-      if(fKw!=="all" && (v.keywords||[]).indexOf(fKw)<0) return false;
+      if(fStatus!=="all" && !statusMentions[fStatus].test(v.text)) return false;
+      if(fKw!=="all" && !searchKeywords(v).has(fKw)) return false;
       if(fShow==="in"  && !inScripture[v.id]) return false;
       if(fShow==="out" &&  inScripture[v.id]) return false;
-      if(fStat!=="any"){
-        var es = v.effects.filter(function(e){return e.stat===fStat;});
-        if(!es.length) return false;
-        if(fPol==="pos" && !es.some(function(e){return e.value>0;})) return false;
-        if(fPol==="neg" && !es.some(function(e){return e.value<0;})) return false;
-      }
       if(fTrait!=="all" && traitOf(v).indexOf(fTrait)<0) return false;
       if(fQuery){
         var q=fQuery.toLowerCase();
-        if(v.name.toLowerCase().indexOf(q)<0 && (v.flavor||"").toLowerCase().indexOf(q)<0 && (v.text||"").toLowerCase().indexOf(q)<0 && (v.catch||"").toLowerCase().indexOf(q)<0) return false;
+        if(v.name.toLowerCase().indexOf(q)<0 && (v.flavor||"").toLowerCase().indexOf(q)<0 && (v.text||"").toLowerCase().indexOf(q)<0) return false;
       }
       return true;
     });
     out.sort(function(a,b){
       if(fSort==="name") return a.name.localeCompare(b.name);
       if(fSort==="power") return b.power-a.power || a.name.localeCompare(b.name);
-      if(fSort==="net")   return net(b)-net(a) || a.name.localeCompare(b.name);
       return a.id.localeCompare(b.id);
     });
     return out;
   }
 
   function godCount(name){ return VERSES.filter(function(v){return v.god===name;}).length; }
+  function escapeText(value){
+    return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  }
   function renderGods(){
     var host=document.getElementById("gods"); if(!host) return;
     var names=Object.keys(GODS);
     if(!names.length){ host.style.display="none"; return; }
     host.innerHTML = names.map(function(name){
-      var g=GODS[name], acc=g.accent||"#ff8a2a", active=(fGod===name)?" active":"";
-      var traits=(g.traits||[]).map(function(t){return '<span class="gtr">'+t+'</span>';}).join("");
+      var g=GODS[name], acc=/^#[0-9a-f]{6}$/i.test(g.accent)?g.accent:"#ff8a2a", active=(fGod===name)?" active":"";
+      var traits=(g.traits||[]).map(function(t){return '<span class="gtr">'+escapeText(t)+'</span>';}).join("");
       var r=g.rule||{name:"",text:""};
-      return '<div class="godcard'+active+'" data-god="'+name+'" style="--acc:'+acc+'">'+
-        '<button class="gedit" data-gedit="'+name+'" title="Edit this God">\u270E</button>'+
+      return '<div class="godcard'+active+'" data-god="'+escapeText(name)+'" style="--acc:'+acc+'">'+
+        '<button class="gedit" data-gedit="'+escapeText(name)+'" title="Edit this God">\u270E</button>'+
         '<div class="ghead">'+
-          '<div><div class="gname">'+name.replace(/^The /,"")+'</div>'+
-          '<div class="gfac">'+(g.faction||"")+' &middot; '+(g.identity||"")+'</div></div></div>'+
-        '<p class="gtag">&ldquo;'+(g.tagline||"")+'&rdquo;</p>'+
-        '<div class="grule"><span class="rn">God Rule &mdash; '+r.name+'</span><span class="rt">'+r.text+'</span></div>'+
+          '<div><div class="gname">'+escapeText(godLabel(name))+'</div>'+
+          '<div class="gfac">'+escapeText(g.faction)+' &middot; '+escapeText(g.identity)+'</div></div></div>'+
+        '<p class="gtag">&ldquo;'+escapeText(g.tagline)+'&rdquo;</p>'+
+        '<div class="grule"><span class="rn">God Rule &mdash; '+escapeText(r.name)+'</span><span class="rt">'+escapeText(r.text).replace(/&lt;(\/?b)&gt;/gi,"<$1>")+'</span></div>'+
         '<div class="gtraits">'+traits+'</div>'+
         '<div class="gpick"><span class="gcount">'+godCount(name)+' signature &middot; '+legalPoolCount(name)+' legal</span>'+
           '<button class="gbtn" type="button">'+(active?"\u2713 Devoted":"Filter to God")+'</button></div>'+
@@ -842,7 +798,7 @@
     var cards=gCards(), n=cards.length, names=godNames(), html="";
     for(var i=0;i<n;i++){
       var dev = names[i]===fGod ? " devoted" : "";
-      html+='<span class="dot'+(i===gIndex?" on":"")+dev+'" data-i="'+i+'" title="'+(names[i]||"").replace(/^The /,"")+'"></span>';
+      html+='<span class="dot'+(i===gIndex?" on":"")+dev+'" data-i="'+i+'" title="'+escapeText((names[i]||"").replace(/^The /,""))+'"></span>';
     }
     dc.innerHTML=html;
   }
@@ -859,20 +815,20 @@
 
   function render(){
     var list = filtered(), grid = document.getElementById("grid");
-    grid.innerHTML = list.length ? list.map(card).join("") :
-      '<div class="empty">No Verses match these rites.</div>';
+    grid.replaceChildren(...(list.length ? list.map(card) : [part("div","empty","No Verses match these filters.")]));
     document.getElementById("showing").textContent =
       "Showing "+list.length+" of "+VERSES.length+" Verses";
     updateAltar();
   }
 
   function updateAltar(){
-    var ids = Object.keys(inScripture).filter(function(k){return inScripture[k];});
+    var selected=VERSES.filter(v=>inScripture[v.id]);
+    var ids = selected.map(v=>v.id);
     var count = ids.length;
     var power = ids.reduce(function(a,id){
       var v = VERSES.find(function(x){return x.id===id;}); return a+(v?v.power:0);
     },0);
-    document.getElementById("vCount").innerHTML = count+'<small>/30 min</small>';
+    document.getElementById("vCount").innerHTML = count+'<small>/10 min</small>';
     document.getElementById("pText").textContent = power+" / "+MAX_POWER;
     var pct = Math.min(100, Math.round(power/MAX_POWER*100));
     var fill = document.getElementById("pFill");
@@ -882,15 +838,20 @@
       : "linear-gradient(90deg,#c9781f,#ff9a3c,#ffc46b)";
 
     var okCount = count>=MIN_VERSES, okPower = power<=MAX_POWER;
-    var legal = okCount && okPower;   // singleton guaranteed: catalog is unique
+    var divine = VERSES.filter(v=>inScripture[v.id] && v.tier==="Divine").length;
+    var gods=Object.hasOwn(GODS,fGod)?[fGod]:Array.from(devotees.keys());
+    var aligned=gods.some(name=>Object.hasOwn(GODS,name) && selected.every(v=>legalForGod(v,name)));
+    var legal = okCount && okPower && divine<=1 && aligned;   // singleton guaranteed: catalog is unique
     var vd = document.getElementById("verdict");
     vd.className = "verdict "+(legal?"ok":"no");
     vd.textContent = legal ? "LEGAL SCRIPTURE" : "ILLEGAL";
     var reasons = [];
+    if(count && !aligned) reasons.push("cards do not share a compatible God in this selection");
+    if(divine>1) reasons.push("choose at most one Divine Verse");
     if(!okCount) reasons.push("need "+(MIN_VERSES-count)+" more Verse(s) &mdash; minimum "+MIN_VERSES);
     if(!okPower) reasons.push("over budget by "+(power-MAX_POWER)+" Power");
     document.getElementById("why").innerHTML = legal
-      ? "Singleton \u2713 &middot; "+count+" Verses \u2713 &middot; "+power+"/"+MAX_POWER+" Power \u2713 &nbsp; <b>"+(MAX_POWER-power)+" Power free</b> for God signature Verses."
+      ? "Singleton \u2713 &middot; "+count+" Verses \u2713 &middot; "+power+"/"+MAX_POWER+" Power \u2713 &nbsp; <b>"+(MAX_POWER-power)+" Power free</b> remaining."
       : reasons.join(" &middot; ");
   }
 
@@ -899,7 +860,6 @@
   function openModal(id){ qs(id).classList.add("open"); }
   function closeModal(id){ qs(id).classList.remove("open"); }
   function tierBand(t){ return TIER_BANDS[t] || [1,99]; }
-  function statsAllowed(t){ return !!STAT_TIERS[t]; }
   function DISK_HAS(id){ return (DATA.verses||[]).some(function(v){return v.id===id;}); }
 
   var editingId = null;   // null => new verse
@@ -1060,10 +1020,26 @@
     var host=qs("mRuntimeConds"); addRuntimeConditionalRow(record);
     host.replaceChild(host.lastChild,row);
   }
+  const actionHooks={
+    Seal:["on-gospel-enter","on-pick","on-level-up"],
+    Sacrifice:["on-gospel-enter","on-Sacrifice","on-pick","on-level-up"],
+    Revive:["on-gospel-enter","on-Sacrifice","on-discard","on-pick","on-level-up"],
+    Surge:["on-gospel-enter","on-level-up","on-pick","on-raid","on-smite-resolved"],
+    Smite:["on-gospel-enter","on-kill","on-level-up","on-owner-death","on-smite-resolved"],
+    Rebuke:["on-gospel-enter","on-kill","on-level-up"],
+    Devour:["on-gospel-enter","on-devour","on-level-up","on-kill","on-discard"],
+    CounterAdd:["on-kill","on-structure-fall","on-relic"]
+  };
   function addRuntimeKeywordRow(k){
-    var row=runtimeRow(k); k=k||{action:"Sanctify",hook:"on-pick",intParam:0,floatParam:0};
-    row.appendChild(runtimeSelect(RUNTIME_ACTIONS,k.action,"action"));
-    row.appendChild(runtimeSelect(RUNTIME_HOOKS,k.hook,"hook"));
+    var row=runtimeRow(k); k=k||{action:"Seal",hook:"on-gospel-enter",intParam:1,floatParam:0};
+    const action=row.appendChild(runtimeSelect(RUNTIME_ACTIONS,k.action,"action"));
+    let hook=row.appendChild(runtimeSelect(actionHooks[k.action]||RUNTIME_HOOKS,k.hook,"hook"));
+    action.addEventListener("change",()=>{
+      const choices=actionHooks[action.value]||RUNTIME_HOOKS;
+      const next=runtimeSelect(choices,choices.includes(hook.value)?hook.value:choices[0],"hook");
+      next._runtimeInitial=k.hook;
+      row.replaceChild(next,hook); hook=next;
+    });
     row.appendChild(runtimeNumber(k.intParam,"intParam"));
     row.appendChild(runtimeNumber(k.floatParam,"floatParam"));
     row.appendChild(runtimeAdvanced(row,"mRuntimeKws"));
@@ -1072,7 +1048,19 @@
   function readRuntimeRows(hostId){
     return Array.prototype.map.call(qs(hostId).querySelectorAll(".runtime-row"),readRuntimeRow);
   }
+  const realmBenefits=["SpawnResourceOozes","IncreaseTileRecoveryPercent","GainCurrency","GainFavor","HealAllies"];
+  function showRealmRecipe(runtime){
+    const effects=runtime.realmEffects;
+    if(effects!==undefined && (!Array.isArray(effects) || effects.length!==1 || !realmBenefits.includes(effects[0]?.op)))
+      throw Error("Expected a single supported realm benefit. Check the source catalog.");
+    const recipe=qs("mRealmRecipe"), amount=qs("mRealmBenefit");
+    recipe.value=effects?.[0].op || "";
+    amount.value=effects?.[0].amount ?? 1;
+    amount.disabled=!recipe.value;
+    recipe.onchange=()=>{amount.disabled=!recipe.value;};
+  }
   function setRuntimeEditor(runtime){
+    showRealmRecipe(runtime||{});
     editingRuntime=runtimeClone(runtime||{});
     ["mRuntimeMods","mRuntimeConds","mRuntimeKws"].forEach(function(id){qs(id).innerHTML="";});
     (editingRuntime.modifiers||[]).forEach(addRuntimeModifierRow);
@@ -1086,8 +1074,13 @@
     out.modifiers=readRuntimeRows("mRuntimeMods");
     out.conditionalModifiers=readRuntimeRows("mRuntimeConds");
     out.keywords=readRuntimeRows("mRuntimeKws");
+    out.keywords.forEach(k=>{if(k.action==="CounterAdd" && k.counter==null) k.counter="Devour";});
     out.statPolicies=JSON.parse(qs("mStatPolicies").value);
     out.enginePolicies=JSON.parse(qs("mEnginePolicies").value);
+    const recipe=qs("mRealmRecipe").value;
+    if(recipe){
+      out.realmEffects=[{...out.realmEffects?.[0],op:recipe,amount:Number(qs("mRealmBenefit").value)}];
+    } else delete out.realmEffects;
     return out;
   }
   function validateRuntime(runtime){
@@ -1100,6 +1093,13 @@
       });
     });
     if(errors.length) return errors;
+    if(runtime.realmEffects!==undefined){
+      const effects=runtime.realmEffects;
+      if(!Array.isArray(effects) || effects.length!==1 || effects.some(e=>!e ||
+        Object.keys(e).some(k=>k!=="op" && k!=="amount") || !realmBenefits.includes(e.op) ||
+        !Number.isInteger(e.amount) || e.amount<1 || e.amount>100))
+        errors.push("Choose one realm benefit with a whole amount from 1 to 100.");
+    }
     runtime.modifiers.forEach(function(m,index){
       if(STAT_KEYS.indexOf(m.stat)<0 || RUNTIME_OPS.indexOf(m.op)<0 || !Number.isFinite(m.value))
         errors.push("Runtime modifier #"+(index+1)+" has an unknown stat/op or invalid value.");
@@ -1125,8 +1125,12 @@
       }
     });
     runtime.keywords.forEach(function(k,index){
-      var actions=RUNTIME_ACTIONS.concat(["CounterAdd","ApplyStatModifier","ApplyCurrentLevelModifier","ApplyResultScaledModifier","ApplyResultPercentReduction","AccumulateStatPolicy"]);
+      var actions=RUNTIME_ACTIONS.concat(["Sanctify","Reverent","Ascend","Martyr","Absolve","Zealot","Lament","ApplyStatModifier","ApplyCurrentLevelModifier","ApplyResultScaledModifier","ApplyResultPercentReduction","AccumulateStatPolicy"]);
       var hooks=RUNTIME_HOOKS.concat(["on-owner-death","on-round-start","on-sacrifice-resolved","on-revive-resolved","on-absolve-resolved","on-smite-resolved","on-surge-resolved"]);
+      if(Object.hasOwn(actionHooks,k.action) && !actionHooks[k.action].includes(k.hook))
+        errors.push(k.action+" requires one of "+actionHooks[k.action].join(", ")+".");
+      if(["Devour","CounterAdd"].includes(k.action) && k.intParam<1)
+        errors.push(k.action+" needs a positive count.");
       if(actions.indexOf(k.action)<0 || hooks.indexOf(k.hook)<0 || !Number.isInteger(k.intParam) || !Number.isFinite(k.floatParam))
         errors.push("Runtime keyword #"+(index+1)+" has an unknown action/hook or invalid parameter.");
     });
@@ -1139,38 +1143,46 @@
   }
 
   function populateGodSelect(sel, current){
-    sel.innerHTML='<option value="">\u2014 Neutral (no God) \u2014</option>';
+    sel.innerHTML='<option value="">\u2014 No signature God \u2014</option>';
     Object.keys(GODS).forEach(function(name){
-      var o=document.createElement("option"); o.value=name; o.textContent=name.replace(/^The /,"");
+      var o=document.createElement("option"); o.value=name; o.textContent=godLabel(name);
       if(name===current) o.selected=true; sel.appendChild(o);
     });
   }
   function syncTierUI(){
-    var t=qs("mTier").value, band=tierBand(t), allow=statsAllowed(t);
-    qs("mEffsFld").style.opacity = allow?"1":".55";
-    qs("addEff").style.display = allow?"inline-block":"none";
-    qs("mEffsHint").textContent = allow
-      ? "\u2014 Standard/Doctrine may carry +/- stats"
-      : "\u2014 "+t+" is text-first: power lives in the rules, not in stats";
+    var band=tierBand(qs("mTier").value);
+    qs("mEffsFld").style.display=qs("mEffs").children.length ? "" : "none";
+    qs("mRuntimeMods").parentNode.hidden=!qs("mRuntimeMods").children.length;
+    qs("addRuntimeMod").hidden=true;
+    qs("addEff").style.display="none";
+    qs("mEffsHint").textContent="Legacy values. Remove when converting this Verse.";
     var p=qs("mPower"), pv=parseInt(p.value,10);
-    if(isNaN(pv)||pv<band[0]||pv>band[1]) p.value=band[0];
+    p.min=band[0]; p.max=Math.min(MAX_POWER,band[1]);
+    if(!editingId && (isNaN(pv)||pv<band[0]||pv>band[1])) p.value=band[0];
   }
   function godLockNote(){
     var g=qs("mGod").value, note=qs("mLockNote"), hint=qs("mTraitHint");
     if(g && GODS[g]){
       var allow=(GODS[g].traits||[]).join(", ");
-      note.textContent="Devotees see Neutral + "+g.replace(/^The /,"")+"'s Verses + favored traits.";
+      note.textContent="Choose the same faction and at least one favored trait for this God.";
       hint.textContent="\u2014 "+g.replace(/^The /,"")+" favors: "+allow;
-    } else { note.textContent=""; hint.textContent="\u2014 Neutral Verse (legal under any God)"; }
+    } else { note.textContent=""; hint.textContent="\u2014 Mix traits to reach more devotees in your faction."; }
+  }
+  function showEligibility(){
+    const verse={faction:qs("mFaction").value,traits:vTraits};
+    const names=Array.from(devotees).filter(([god])=>legalForGod(verse,god)).map(([,name])=>name);
+    qs("mEligibility").textContent=names.length?"Eligible devotees · "+names.join(", "):"No current devotee matches this faction and trait combination.";
   }
   function factionFromTraits(){
-    if(vTraits.length) qs("mFaction").value=TRAIT_FACTION[vTraits[0]];
+    if(!vTraits.length) qs("mFaction").value="Neutral";
+    else if(qs("mFaction").value==="Neutral") qs("mFaction").value=GODS[qs("mGod").value]?.faction || TRAIT_FACTION[vTraits[0]];
+    showEligibility();
   }
   function suggestId(){
     var g=qs("mGod").value, pre=g?g.replace(/^The /,"").replace(/[^A-Za-z]/g,"").slice(0,3).toUpperCase():"VRS";
     if(!pre) pre="VRS";
     var n=1, id;
-    do { id=pre+"-"+(n<10?"0"+n:n); n++; } while(VERSES.some(function(v){return v.id===id;}) && n<300);
+    do { id=pre+"-"+(n<10?"0"+n:n); n++; } while(VERSES.some(function(v){return v.id===id;}));
     return id;
   }
   function openVerseEditor(id){
@@ -1189,13 +1201,14 @@
     buildKwChips(qs("mKws"), vKws);
     qs("mEffs").innerHTML="";
     if(v){ (v.effects||[]).forEach(function(e){ addEffRow(e.stat, e.value); }); }
-    setRuntimeEditor(v ? v.runtime : null);
+    setRuntimeEditor(v ? v.runtime : {realmEffects:[{op:"HealAllies",amount:4}]});
     qs("mText").value = v ? (v.text||"") : "";
-    qs("mCatch").value = v ? (v.catch||"") : "";
+    qs("mId").readOnly=!!v;
+    qs("mRarity").value = v ? (v.rarity||"") : (META.tiers?.Standard?.rarity||"Common");
     qs("mFlavor").value = v ? (v.flavor||"") : "";
     qs("mDelete").style.display = v ? "inline-block":"none";
     qs("mMsg").className="vmsg"; qs("mMsg").innerHTML="";
-    syncTierUI(); godLockNote();
+    syncTierUI(); godLockNote(); showEligibility();
     openModal("modal");
   }
   function collectVerse(){
@@ -1212,58 +1225,57 @@
     out.id=(qs("mId").value.trim() || suggestId());
     out.name=qs("mName").value.trim();
     out.tier=qs("mTier").value;
-    out.power=parseInt(qs("mPower").value,10)||0;
+    out.power=qs("mPower").value.trim() ? Number(qs("mPower").value) : NaN;
     out.faction=qs("mFaction").value;
     out.traits=vTraits.slice();
-    out.god=god||"";
+    out.god=god || (out.god==="" ? "" : null);
     out.keywords=vKws.slice();
     out.effects=readEffs();
     out.runtime=readRuntime();
     out.text=qs("mText").value.trim();
-    out.catch=qs("mCatch").value.trim();
+    delete out.catch;
     out.flavor=qs("mFlavor").value.trim();
-    delete out.godLocked; // retired flag; never reintroduce it from older records
+    if(qs("mRarity").value.trim() || out.rarity) out.rarity=qs("mRarity").value.trim();
     return out;
   }
   function validateVerse(v){
     var errs=[], warns=[];
     if(!v.text || !v.text.trim()) errs.push("Benefit is required.");
-    if(!v.catch || !v.catch.trim()) errs.push("Catch is required.");
+    if((!editingId || editingId!==v.id) && !v.runtime.realmEffects?.length && !v.runtime.keywords.length && !v.runtime.conditionalModifiers.length && !v.runtime.enginePolicies.length)
+      errs.push("Choose gameplay effects or add a gameplay rule.");
+    if(v.effects.length || v.runtime.modifiers.length || v.runtime.statPolicies.length ||
+       v.runtime.conditionalModifiers.some(rule=>rule.mode!=="engineCondition" || rule.effect==="StatModifier") ||
+       v.runtime.keywords.some(rule=>rule.transform || ["ApplyStatModifier","ApplyResultScaledModifier","ApplyResultPercentReduction","ApplyCurrentLevelModifier","AccumulateStatPolicy"].includes(rule.action)))
+      errs.push("Combat stat modifiers are retired. Remove them before saving this Verse.");
+    if(v.runtime.realmEffects?.some(e=>["SpawnResourceOozes","IncreaseTileRecoveryPercent"].includes(e.op)) && v.faction!=="Villainous") errs.push("These dungeon effects require a Villainous Verse.");
+    if(["__proto__","constructor","prototype"].includes(v.id)) errs.push("This ID is reserved.");
     if(!v.name) errs.push("Name is required.");
     if(!v.id) errs.push("ID is required.");
-    if(v.id!==editingId && VERSES.some(function(x){return x.id===v.id;})) errs.push("ID \""+v.id+"\" already exists.");
+    if(!/^[\x20-\x7e]{1,128}$/.test(v.id)) errs.push("Use a printable ASCII ID of up to 128 characters.");
+    const assetKey=id=>id.toUpperCase().replace(/[^A-Z0-9]/g,"_");
+    if(VERSES.some(other=>other.id!==editingId && assetKey(other.id)===assetKey(v.id))) errs.push("Another Verse already uses this asset ID.");
+    if(!Number.isInteger(v.power)) errs.push("Power must be a whole number.");
     var band=tierBand(v.tier);
     if(v.power<band[0]||v.power>band[1]) errs.push(v.tier+" Power must be "+band[0]+"\u2013"+band[1]+" (got "+v.power+").");
     if(v.power>MAX_POWER) errs.push("Power "+v.power+" exceeds the cap of "+MAX_POWER+".");
-    if(v.traits.length){
-      var want=TRAIT_FACTION[v.traits[0]];
-      if(v.traits.some(function(t){return TRAIT_FACTION[t]!==want;})) warns.push("Verse mixes sins and virtues \u2014 unusual.");
-      if(v.faction!==want) errs.push("Faction should be "+want+" to match trait "+v.traits[0]+".");
-    } else if(v.faction!=="Neutral"){
-      warns.push("No Moral Trait set but Faction is "+v.faction+" \u2014 expected Neutral.");
-    }
+    if((v.faction==="Neutral") !== (v.traits.length===0))
+      errs.push("Neutral Verses have no traits. Heroic and Villainous Verses require at least one trait.");
     // Faction invariant: Heroes never carry Pride; Villains never carry Humility.
     // Mixed virtue/sin trait sets would otherwise slip past the faction check above.
     if(v.faction==="Heroic" && v.traits.indexOf("Pride")>=0) errs.push("A Heroic Verse cannot carry Pride.");
     if(v.faction==="Villainous" && v.traits.indexOf("Humility")>=0) errs.push("A Villainous Verse cannot carry Humility.");
+    if(v.god && !Object.hasOwn(GODS,v.god)) errs.push("Choose a God in the current catalog.");
     if(v.god && GODS[v.god]){
-      var allow=GODS[v.god].traits||[];
-      var bad=v.traits.filter(function(t){return allow.indexOf(t)<0;});
-      if(bad.length) warns.push("Trait(s) "+bad.join(", ")+" are outside "+v.god.replace(/^The /,"")+"'s favored list.");
-    }
-    if(!statsAllowed(v.tier)){
-      if(v.effects.length) warns.push(v.tier+" Verses are text-first \u2014 prefer rules text over +/- stats.");
-    } else if(!v.effects.length && !v.text){
-      warns.push("Standard/Doctrine Verse has no stat effects and no text.");
+      if(!legalForGod(v,v.god)) warns.push("This God cannot inscribe the Verse with its current faction and traits.");
     }
     errs=errs.concat(validateRuntime(v.runtime));
     return {errs:errs, warns:warns};
   }
   function showMsg(el, r){
-    var w = r.warns.length ? "<b>Notes:</b><ul>"+r.warns.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>" : "";
+    var w = r.warns.length ? "<b>Notes:</b><ul>"+r.warns.map(function(x){return "<li>"+escapeText(x)+"</li>";}).join("")+"</ul>" : "";
     if(r.errs.length){
       el.className="vmsg bad";
-      el.innerHTML="<b>Fix before saving:</b><ul>"+r.errs.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>"+w;
+      el.innerHTML="<b>Fix before saving:</b><ul>"+r.errs.map(function(x){return "<li>"+escapeText(x)+"</li>";}).join("")+"</ul>"+w;
     } else {
       el.className="vmsg ok";
       el.innerHTML="Looks good."+(w?" "+w:"");
@@ -1426,7 +1438,7 @@
   function ghUrl(c){ return "https://api.github.com/repos/"+encodeURIComponent(c.owner)+"/"+encodeURIComponent(c.repo)+"/contents/"+c.path.split("/").map(encodeURIComponent).join("/"); }
   function b64enc(s){ return btoa(unescape(encodeURIComponent(s))); }
   function b64dec(s){ return decodeURIComponent(escape(atob(s.replace(/\n/g,"")))); }
-  function ghMsg(kind,html){ var el=qs("ghMsg"); if(!el) return; el.className="vmsg"+(kind?(" "+kind):""); el.style.display=html?"block":"none"; el.innerHTML=html||""; }
+  function ghMsg(kind,html){ var el=qs("ghMsg"); if(!el) return; el.className="vmsg"+(kind?(" "+kind):""); el.style.display=html?"block":"none"; el.textContent=html||""; }
   function ghReady(c){ return c && c.token && c.owner && c.repo; }
   function ghApplyData(data, fromNas){
     if(!fromNas) NAS_BASELINE=null;
@@ -1439,7 +1451,7 @@
     if(NAS_BUSY) return Promise.resolve(false);
     var c=ghCfg();
     if(!ghReady(c)){ if(!silent) ghMsg("bad","Enter a token, owner and repo first."); return Promise.resolve(false); }
-    if(!silent) ghMsg("","Loading from GitHub&hellip;");
+    if(!silent) ghMsg("","Loading from GitHub…");
     var url=ghUrl(c)+(c.branch?("?ref="+encodeURIComponent(c.branch)):"");
     return fetch(url,{headers:ghHeaders(c),cache:"no-store"}).then(function(r){
       if(!r.ok) throw new Error("HTTP "+r.status+(r.status===404?" \u2014 file/repo/branch not found":r.status===401?" \u2014 token rejected":r.status===403?" \u2014 forbidden (token scope?)":""));
@@ -1447,7 +1459,7 @@
     }).then(function(j){
       var data=JSON.parse(b64dec(j.content||"")); GH_SHA=j.sha;
       ghApplyData(data);
-      if(!silent) ghMsg("ok","Loaded <b>"+VERSES.length+"</b> verses from "+c.owner+"/"+c.repo+".");
+      if(!silent) ghMsg("ok","Loaded "+VERSES.length+" verses from "+c.owner+"/"+c.repo+".");
       return true;
     }).catch(function(e){ if(!silent) ghMsg("bad","Load failed: "+e.message); else console.warn("GitHub auto-load:",e.message); return false; });
   }
@@ -1455,7 +1467,7 @@
     if(NAS_BUSY) return;
     var c=ghCfg();
     if(!ghReady(c)){ ghMsg("bad","Open \u2601 Sync and set a token, owner and repo first."); openModal("smodal"); return; }
-    ghMsg("","Publishing&hellip;");
+    ghMsg("","Publishing…");
     var body=JSON.stringify({_meta:syncedMeta(), verses:VERSES}, null, 2);
     var url=ghUrl(c), q=c.branch?("?ref="+encodeURIComponent(c.branch)):"";
     fetch(url+q,{headers:ghHeaders(c),cache:"no-store"}).then(function(r){
@@ -1475,7 +1487,7 @@
       OV={upserts:{},deletes:[],godUpserts:{},godDeletes:[]}; saveOverrides(OV);
       DISK_GODS={}; Object.keys(GODS).forEach(function(k){ DISK_GODS[k]=GODS[k]; });
       updateOvNote();
-      ghMsg("ok","Published to <b>"+c.owner+"/"+c.repo+"</b>"+(j.commit&&j.commit.sha?(" &middot; commit "+j.commit.sha.slice(0,7)):"")+".");
+      ghMsg("ok","Published to "+c.owner+"/"+c.repo+(j.commit&&j.commit.sha?(" · commit "+j.commit.sha.slice(0,7)):"")+".");
     }).catch(function(e){ ghMsg("bad","Publish failed: "+e.message); });
   }
   function ghSaveCfg(){
@@ -1487,7 +1499,7 @@
     var c=ghCfg();
     qs("ghToken").value=c.token||""; qs("ghOwner").value=c.owner||""; qs("ghRepo").value=c.repo||"";
     qs("ghBranch").value=c.branch||"main"; qs("ghPath").value=c.path||"verses.json";
-    ghMsg(ghReady(c)?"":"bad", ghReady(c)?("Connected to <b>"+c.owner+"/"+c.repo+"</b>. Load pulls the latest; Publish pushes your edits.")
+    ghMsg(ghReady(c)?"":"bad", ghReady(c)?("Connected to "+c.owner+"/"+c.repo+". Load pulls the latest; Publish pushes your edits.")
                                         :"Not configured. Fill these in, Save, then Load.");
     var nb=nasCfg().base||""; if(qs("nasBase")) qs("nasBase").value=nb;
     if(qs("nasToken")) qs("nasToken").value=nasCfg().token||"";
@@ -1513,7 +1525,13 @@
     nasStore({base:qs("nasBase").value.trim(), token:qs("nasToken").value.trim()});
   }
   function nasHeaders(extra){
-    var h=extra||{}, t=(nasCfg().token||"").trim(); if(t) h["X-Auth-Token"]=t; return h;
+    const headers=extra||{}, token=(nasCfg().token||"").trim();
+    if(token){
+      const dest=new URL(nasBase());
+      if(dest.protocol!=="https:" || location.protocol==="http:") throw new Error("Open the secure HTTPS creator and use its HTTPS NAS address before signing in.");
+      headers["X-Auth-Token"]=token;
+    }
+    return headers;
   }
   function nasCatalog(){
     // Preserve unknown catalog-root fields as well as metadata and runtime records.
@@ -1523,8 +1541,48 @@
     NAS_BUSY=busy;
     ["nasSaveBtn","nasLoadBtn"].forEach(function(id){if(qs(id)) qs(id).disabled=busy;});
   }
-  function nasRead(base){
-    return fetch(base+"/api/verses",{cache:"no-store",headers:nasHeaders()}).then(function(r){
+  function showReference(rows){
+    const panel=qs("nativeList"), input=qs("nativeQuery"), results=qs("nativeResults");
+    panel.hidden=!rows?.length;
+    input.value="";
+    results.replaceChildren();
+    input.oninput=null;
+    if(panel.hidden) return;
+    qs("nativeCount").textContent="Unreal reference · "+rows.length+" read-only cards";
+    input.oninput=()=>{
+      const match=input.value.trim().toLowerCase();
+      results.replaceChildren();
+      for(const v of rows){
+        const line=[v.group,v.detail,v.id,v.name,v.text].join(" ").toLowerCase();
+        if(!line.includes(match)) continue;
+        const card=document.createElement("p"), title=document.createElement("strong");
+        title.textContent=v.name+" · "+v.power+" Power";
+        title.style.color="#efc67d";
+        card.append(title,document.createElement("br"),v.text,document.createElement("br"),v.group+" · "+v.detail);
+        results.append(card);
+      }
+      if(!results.childElementCount) results.textContent="No matching native cards.";
+    };
+    input.oninput();
+  }
+  if(window.RR_REFERENCE) showReference(window.RR_REFERENCE);
+  async function loadReference(base){
+    showReference([]);
+    try{
+      const result=await fetch(base+"/api/reference",{cache:"no-store",headers:nasHeaders(),redirect:"error"});
+      if(!result.ok) return;
+      const rows=await result.json();
+      if(NAS_BASELINE?.base===base && Array.isArray(rows)) showReference(rows);
+    }catch{/* A missing private reference never blocks editing. */}
+  }
+  async function loadCardArt(base){
+    try{
+      const result=await fetch(base+"/api/card-art",{cache:"no-store",headers:nasHeaders(),redirect:"error"});
+      if(result.ok){ const art=await result.json(); if(NAS_BASELINE?.base===base){cardArt=art;render();} }
+    }catch{/* The card still presents the benefit when private art is unavailable. */}
+  }
+  async function nasRead(base){
+    return fetch(base+"/api/verses",{cache:"no-store",headers:nasHeaders(),redirect:"error"}).then(function(r){
       if(r.status===401) throw new Error("Access token required. Open Sync and enter your NAS token.");
       if(r.status===404) return {data:null,etag:null};
       if(!r.ok) throw new Error("NAS returned HTTP "+r.status+".");
@@ -1560,6 +1618,8 @@
       }
       NAS_BASELINE={base:base,etag:remote.etag,data:remote.data};
       ghApplyData(remote.data,true); saveOverrides(OV);
+      loadCardArt(base);
+      loadReference(base);
       nasMsg("ok","Loaded "+VERSES.length+" Verses from the NAS. "+(hasOverrides()?"Local edits remain pending.":""));
       return true;
     }).catch(function(e){nasMsg("bad","Load failed: "+e.message); return false;})
@@ -1594,7 +1654,7 @@
       var headers=nasHeaders({"Content-Type":"application/json"});
       if(NAS_BASELINE.etag) headers["If-Match"]=NAS_BASELINE.etag;
       else headers["If-None-Match"]="*";
-      return fetch(base+"/api/verses",{method:"PUT",headers:headers,body:JSON.stringify(sent)});
+      return fetch(base+"/api/verses",{method:"PUT",headers:headers,body:JSON.stringify(sent),redirect:"error"});
     }).then(function(r){
       if(r.status===412) throw new Error("Another device saved first. Your edits are retained. Download a local backup, then Load from NAS to review its changes.");
       if(r.status===428) throw new Error("Reload the current app and Load from NAS before saving. Your edits are retained.");
@@ -1619,13 +1679,14 @@
   function updateOvNote(){
     var el=qs("ovNote"); if(!el) return;
     var n=Object.keys(OV.upserts).length+OV.deletes.length+Object.keys(OV.godUpserts).length+OV.godDeletes.length;
-    el.textContent = n ? n+" local edit(s) pending — Save to NAS to share them." : "No local edits.";
+    el.textContent = n ? n+" local edit(s) · "+(window.RR_LOCAL_EDITION?"Export verses.json to use in the importer.":"Save to NAS to share.") : "";
   }
 
   // ---- events ----
   document.getElementById("grid").addEventListener("click", function(e){
     var ed = e.target.closest(".editbtn");
     if(ed){ openVerseEditor(ed.getAttribute("data-edit")); return; }
+    if(!e.target.closest(".inscribe")) return;
     var card = e.target.closest(".scroll"); if(!card) return;
     var id = card.getAttribute("data-id"); if(!id) return;
     inScripture[id] = !inScripture[id];
@@ -1698,9 +1759,8 @@
   }
   bindSel("fTier",  function(v){fTier=v;});
   bindSel("fGod",   function(v){fGod=v; var i=godNames().indexOf(v); if(i>=0) gIndex=i; renderGods();});
-  bindSel("fStat",  function(v){fStat=v;});
-  bindSel("fPol",   function(v){fPol=v;});
   bindSel("fTrait", function(v){fTrait=v;});
+  bindSel("fStatus", function(v){fStatus=v;});
   bindSel("fKw",    function(v){fKw=v;});
   bindSel("fShow",  function(v){fShow=v;});
   // populate God enum (Neutral-first, then gods present in data) — re-callable after edits
@@ -1712,18 +1772,18 @@
     add("Neutral","Neutral");
     var gods={}; VERSES.forEach(function(v){ if(v.god) gods[v.god]=1; });
     Object.keys(GODS).forEach(function(g){ gods[g]=1; });
-    Object.keys(gods).forEach(function(g){ add(g, g.replace(/^The /,"")); });
+    Object.keys(gods).forEach(function(g){ add(g, godLabel(g)); });
     if(cur) sel.value=cur;
   }
   // populate Keyword enum from data (alphabetical) — re-callable
   function refreshKwEnum(){
     var sel=document.getElementById("fKw"); if(!sel) return;
     var cur=sel.value;
-    var seen={}; VERSES.forEach(function(v){ (v.keywords||[]).forEach(function(k){seen[k]=1;}); });
+    var seen=Object.create(null); VERSES.forEach(function(v){ searchKeywords(v).forEach(function(k){seen[k]=1;}); });
     var kws=Object.keys(seen).sort();
     sel.innerHTML='<option value="all">All Keywords</option>';
     kws.forEach(function(k){ var o=document.createElement("option"); o.value=k; o.textContent=k; sel.appendChild(o); });
-    if(cur) sel.value=cur;
+    sel.value=fKw=seen[cur]?cur:"all";
   }
   // populate Moral Trait enum from data (Neutral-first, then sins/virtues) — re-callable
   function refreshTraitEnum(){
@@ -1770,11 +1830,12 @@
   qs("ghClose").addEventListener("click", function(){ closeModal("smodal"); });
   qs("smodal").addEventListener("click", function(e){ if(e.target===this) closeModal("smodal"); });
   // verse modal
-  qs("mTier").addEventListener("change", function(){ syncTierUI(); });
+  qs("mTier").addEventListener("change", function(){ syncTierUI(); qs("mRarity").value=META.tiers?.[this.value]?.rarity||""; });
+  qs("mFaction").addEventListener("change",showEligibility);
   qs("mGod").addEventListener("change", godLockNote);
   qs("addEff").addEventListener("click", function(){ addEffRow("ATK", 1); });
   qs("addRuntimeMod").addEventListener("click", function(){ addRuntimeModifierRow(); });
-  qs("addRuntimeCond").addEventListener("click", function(){ addRuntimeConditionalRow(); });
+  qs("addRuntimeCond").addEventListener("click", function(){ addRuntimeConditionalRow({mode:"engineCondition",effect:"GospelCapacity",value:5,condition:"ZoneCountAtLeast",zone:"Ether",intParam:5}); });
   qs("addRuntimeKw").addEventListener("click", function(){ addRuntimeKeywordRow(); });
   qs("mSave").addEventListener("click", saveVerse);
   qs("mDelete").addEventListener("click", deleteVerse);
@@ -1803,6 +1864,7 @@
   // Converge PC + phone on one copy: prefer the NAS, fall back to GitHub if configured.
   (function(){
     var g=ghCfg();
+    if(window.RR_LOCAL_EDITION) return;
     if(nasServed() || nasCfg().base){
       nasLoad(true).then(function(ok){
         if(!ok && !VERSES.length){
