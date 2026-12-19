@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Code Outline</title>
+<title>Rules map</title>
 <style>
   :root {
     --bg:#0e1116; --panel:#161b22; --line:#30363d; --ink:#e6edf3; --muted:#8b949e;
@@ -160,7 +160,7 @@
 <body>
 <div id="top">
   <div class="hd">
-    <h1 id="title">Code Outline</h1>
+    <h1 id="title">Rules map</h1>
     <div id="toggleTop" title="Collapse / expand">&#8722;</div>
   </div>
   <div class="body">
@@ -197,247 +197,264 @@
 
 <script>
 const DATA = {
-  "title": "DungeonRivals — Verse System",
-  "scope": "Source/DungeonRivals (Verse / Scripture / Draft / Indulgence + Modifier-Framework substrate)",
-  "slug": "dr-verse-system",
-  "generatedAt": "2026-07-13T21:20:00-07:00",
-  "viewModes": ["feature"],
+  "title": "Rival Rites · Rules map",
+  "scope": "Standard matches · Scripture, Miracles and combat",
+  "slug": "rr-rules-2",
+  "viewModes": [
+    "feature"
+  ],
   "defaultView": "feature",
   "summary": [
-    "The Verse System is DungeonRivals' data-driven deckbuilding + progression core (MVP §11–12). A Verse's behavior is expressed ONLY as Modifier-Framework modifiers — no bespoke per-Verse code.",
-    "Verses (atomic modifier units) compose into Scriptures (50-Power, ≥30-Verse decks). Players acquire Verses two ways: a pre-match draft (draw-3-pick-1 ×3) and an in-match paid market (Indulgence).",
-    "Every effect routes through ONE apply path: UDR_StatComponent::AddModifier / GetFinalStatValue (ADR-0013/0028). The Verse ModuleType enum IS the closed ADR-0028 whitelist.",
-    "Market Indulgence (ADR-0034) is the only fully working end-to-end path: spend Gold → roll 3 → pick 1 → permanent for the match, server-authoritative, headless-proven 6/6.",
-    "GAPS (red boxes): G1 no authored content (~100 Verses + 2 God Scriptures do not exist); G2 the pre-match draft is drafted, stored, and logged but NEVER applied in-match; G3 no server live-Scripture resolver; G5 no Villain XP level-up draw. (G4 GodSpecific audience is noted on the Indulgence box.)"
+    "Choose a devotee and build a legal Scripture. During a match, spend Favor to draw and Power to activate.",
+    "Select a group to inspect its rules. Campaign tutorials can override costs, rolls and availability."
   ],
-  "spec": {
-    "source": "Docs/MVP_Definition_2026-05-18.md §9–§14 + ADR-0027 (Scripture rules) / ADR-0028 (module whitelist) / ADR-0034 (market-indulgence)",
-    "overallMatch": "partial",
-    "notes": "All mechanisms are implemented and the Modifier-Framework substrate + Market Indulgence are proven. The system is NOT yet playable-complete: no authored Verse/Scripture content exists, the pre-match draft loadout is never applied to the pawn, the live-Scripture resolver is unbuilt, and the Villain level-up draw (§10) has no consumer."
-  },
   "categories": [
     {
-      "id": "cat-mf",
-      "label": "Modifier Framework",
-      "intent": "The foundational substrate (ADR-0013). Every gameplay number is resolved through one server-authoritative read path so Verses, gear, and skills all compose the same way — no parallel modifier systems.",
-      "plain": "",
-      "spec": "matches",
-      "specNote": "MF Slice 1 + C8 behavior surface implemented and gate-tested."
+      "id": "cat-deck",
+      "label": "Scripture",
+      "intent": "Build a deck of at least 10 distinct Verses for up to 60 total Power. Include at most one Divine Verse.",
+      "plain": "Eligibility · Power budget · Ownership"
     },
     {
-      "id": "cat-data",
-      "label": "Verse & Scripture Data",
-      "intent": "The authored nouns. A Verse is a pure data asset whose payload is a list of modifiers; a Scripture is an ordered Verse deck with hard editor validation of the four build rules.",
-      "plain": "",
-      "spec": "partial",
-      "specNote": "Asset classes + validation exist; the actual content that would instantiate them does not (G1)."
+      "id": "cat-patrons",
+      "label": "Devotees",
+      "intent": "Each devotee has a permanent rule. Pick supporting Verses that make use of it.",
+      "plain": "Gusect · Twin Brood · Kama · Restless Dens · Thaddaeus · Stone Oath · Yorn · Binding Volley"
     },
     {
-      "id": "cat-draft",
-      "label": "Draft & Progression Draws",
-      "intent": "How players ACQUIRE Verses outside the paid market: the pre-match Scripture draft (build a loadout before the match) and the intended in-match Villain XP level-up draw.",
-      "plain": "",
-      "spec": "partial",
-      "specNote": "Pre-match draft flow runs end-to-end in UI but its result is inert (G2). Villain level-up draw is unbuilt (G5)."
+      "id": "cat-roll",
+      "label": "Miracles",
+      "intent": "Pay Gold as a Hero or Resonite as a Villain. Roll three dice for your first Miracle, then one more die for each previous purchase.",
+      "plain": "Dice faces · Favor · Stat purchases"
     },
     {
-      "id": "cat-indulgence",
-      "label": "Market Indulgence",
-      "intent": "The in-match SPEND lane of the Phase-3 economy (ADR-0034): pay Gold to draw and permanently acquire Verse power, capped and repeatable. The system's only fully wired acquisition path.",
-      "plain": "",
-      "spec": "matches",
-      "specNote": "Server-authoritative, data-driven, headless-proven (DR_MarketIndulgenceHarness 6/6). One follow-up: GodSpecific audience + live-Scripture source."
+      "id": "cat-play",
+      "label": "Activation",
+      "intent": "Select a drawn Verse and pay its Power cost. An activation moves it to the Gospel and resolves its effects.",
+      "plain": "Power · Gospel · Ether · Realm effects"
     },
     {
-      "id": "cat-integration",
-      "label": "Controller & Match Integration",
-      "intent": "Where Verse state lives and survives: the persistent player controller (hosts Indulgence, survives respawn) and the GameInstance (carries the drafted loadout across the level load).",
-      "plain": "",
-      "spec": "partial",
-      "specNote": "Controller integration is solid; the GameInstance stores a drafted loadout that nothing consumes (G2)."
+      "id": "cat-combat",
+      "label": "Combat keywords",
+      "intent": "Statuses are separate conditions. A damage resistance and an immunity to movement effects answer different threats.",
+      "plain": "Burn and Poison · Chill and Freeze · Root and Slow · Stun and Freeze"
     }
   ],
   "nodes": [
     {
-      "id": "n-statcomp",
-      "label": "UDR_StatComponent",
-      "kind": "class",
-      "file": "Source/DungeonRivals/Public/DR_StatComponent.h",
-      "dir": "Source/DungeonRivals/Public",
-      "group": "Modifier Framework",
-      "plain": "The single, server-authoritative read/apply path for every stat in the game. GetFinalStatValue(Tag, Base, Ctx) resolves a base value through all active modifiers; AddModifier(FDR_StatModifier) is the ONLY way effects enter. The modifier source list is server-only and never replicated — clients see derived values via a FastArray. Every Verse ultimately becomes AddModifier calls here.",
-      "spec": "matches",
-      "specNote": "MVP §13 single read path GetFinalStatValue implemented; source list server-only per contract C4."
+      "id": "alignment",
+      "label": "Eligibility",
+      "group": "Scripture",
+      "kind": "Rule",
+      "plain": "Use Neutral cards or match your faction and at least one allowed moral trait. An explicit God requirement must also match. Source affiliation alone does not lock a card."
     },
     {
-      "id": "n-statmod",
-      "label": "FDR_StatModifier",
-      "kind": "struct",
-      "file": "Source/DungeonRivals/Public/DR_StatTypes.h",
-      "dir": "Source/DungeonRivals/Public",
-      "group": "Modifier Framework",
-      "plain": "The universal modifier struct: a tag, an operation (Additive / MultiplyAdditive / MultiplyFinal / Override), a value, a GUID identity, and a duration. Every consumer — Verses, gear, skills — uses this one struct (contract C2). No bespoke modifier subclasses exist. A Verse's entire behavior is a TArray of these.",
-      "spec": "matches",
-      "specNote": "Contract C2: one struct, GUID identity, fixed op enum."
+      "id": "limits",
+      "label": "Power budget",
+      "group": "Scripture",
+      "kind": "Rule",
+      "plain": "The deck limit counts printed Power. In a match, activating a drawn card uses your current Miracle Power. Discounts during play do not change deck legality."
     },
     {
-      "id": "n-verse",
-      "label": "UDR_VerseDataAsset",
-      "kind": "class",
-      "file": "Source/DungeonRivals/Public/DR_VerseDataAsset.h",
-      "dir": "Source/DungeonRivals/Public",
-      "group": "Verse & Scripture Data",
-      "plain": "The atomic Verse: a pure data asset with NO runtime logic. Carries DisplayName/Description, a Tier (Low/Mid/High — authored, not derived, ADR-0027), PowerCost, ModuleType (the closed ADR-0028 whitelist of 11 kinds), Audience (Generic/Hero/Villain/God), and its Modifiers payload. Behavior = the modifiers, applied via StatComponent. This is the noun the whole system is named after.",
-      "spec": "matches",
-      "specNote": "MVP §12 data-driven / modifier-based / systemic; ModuleType enum is the ADR-0028 whitelist."
+      "id": "pool",
+      "label": "Ownership",
+      "group": "Scripture",
+      "kind": "Rule",
+      "plain": "A legal choice may still need to be unlocked. Campaign rewards and native cards keep their original acquisition rules."
     },
     {
-      "id": "n-scripture",
-      "label": "UDR_ScriptureDataAsset",
-      "kind": "class",
-      "file": "Source/DungeonRivals/Public/DR_ScriptureDataAsset.h",
-      "dir": "Source/DungeonRivals/Public",
-      "group": "Verse & Scripture Data",
-      "plain": "A Scripture: an ordered set of Verses that is both a player's 'modifier deck' and the match draw pool. Pure data, but its IsDataValid enforces FOUR hard editor rules that block save (ADR-0027): total Power must equal exactly 50, at least 30 Verses, no duplicates, at most 1 High-tier Verse — plus a null-slot guard. Each violation is reported independently.",
-      "spec": "matches",
-      "specNote": "MVP §11: max 50 Power, min 30 Verses, no duplicates — all enforced as hard validation."
+      "id": "gusect",
+      "label": "Gusect · Twin Brood",
+      "group": "Devotees",
+      "kind": "Rule",
+      "plain": "Tier 1 minions spawn in pairs when space allows. Keep room for the extra recruit."
     },
     {
-      "id": "n-content",
-      "label": "Authored Verse/Scripture content (MISSING — G1)",
-      "kind": "group",
-      "group": "Verse & Scripture Data",
-      "plain": "GAP G1. The MVP calls for ~100 Verses (Low ~50 / Mid ~35 / High ~15) and 2 God Scriptures (Drunn, Tidelus). Content/ currently contains ZERO Verse/Scripture/Indulgence assets. Until this exists, every flow runs on synthesized dev-fallback pools — the system cannot be balanced or truly playtested.",
-      "spec": "missing",
-      "specNote": "MVP §2 target ~100 Verses + 2 Gods. No assets found under Content/."
+      "id": "kama",
+      "label": "Kama · Restless Dens",
+      "group": "Devotees",
+      "kind": "Rule",
+      "plain": "Dens produce minions twice as fast."
     },
     {
-      "id": "n-draftctrl",
-      "label": "UDR_ScriptureDraftController",
-      "kind": "class",
-      "file": "Source/DungeonRivals/Public/DR_ScriptureDraftController.h",
-      "dir": "Source/DungeonRivals/Public",
-      "group": "Draft & Progression Draws",
-      "plain": "The pre-match draft state machine — pure logic, no UI. Seeds a pool with up to 5 Verses/tier from a God Scripture, then runs 3 rounds of draw-3-pick-1 (picked Verse leaves the pool, the rest return). If no content exists it synthesizes a dev-fallback pool so the flow always demos. SelectedVerses is the resulting loadout.",
-      "spec": "matches",
-      "specNote": "Implements the draw-3-pick-1 loop; presentation-agnostic and reusable."
+      "id": "warden",
+      "label": "Thaddaeus · Stone Oath",
+      "group": "Devotees",
+      "kind": "Rule",
+      "plain": "Walls and towers have 50% more health at every level, including upgrades."
     },
     {
-      "id": "n-draftui",
-      "label": "UUMG_ScriptureDraft",
-      "kind": "class",
-      "file": "Source/DungeonRivals/Public/UMG_ScriptureDraft.h",
-      "dir": "Source/DungeonRivals/Public",
-      "group": "Draft & Progression Draws",
-      "plain": "The pre-match draft UI. Drives the draft controller, shows Drunn's pool, and lets the player pick one Verse per round. Builds its own fallback UI in C++ so it works with no authored UMG. On completion it commits the picks to the GameInstance — but see G2: nothing downstream ever applies them.",
-      "spec": "partial",
-      "specNote": "UI runs end-to-end; its committed loadout is never applied in-match (G2)."
+      "id": "yorn",
+      "label": "Yorn · Binding Volley",
+      "group": "Devotees",
+      "kind": "Rule",
+      "plain": "Tower shots have a 35% chance to root enemies for 3 seconds."
     },
     {
-      "id": "n-draftapply",
-      "label": "Pre-match draft applier (MISSING — G2)",
-      "kind": "group",
-      "group": "Draft & Progression Draws",
-      "plain": "GAP G2 — the single most impactful gap. The draft picks land in GameInstance.DraftedVerses and are logged, but NO consumer reads GetDraftedVerses() to push their modifiers onto the pawn's StatComponent at match start. So the pre-match draft currently grants zero gameplay power. The fix is small: reuse Indulgence's ApplyVerseModifiers seam on possession.",
-      "spec": "missing",
-      "specNote": "No consumer of GetDraftedVerses() applies modifiers; the shared ApplyVerseModifiers seam already exists to reuse."
+      "id": "dice",
+      "label": "Dice faces",
+      "group": "Miracles",
+      "kind": "Rule",
+      "plain": "Each die gives 1 Favor on two faces, 2 Favor on one, 1 Power on two and 2 Power on one. Purchases add to your existing balances."
     },
     {
-      "id": "n-villaindraw",
-      "label": "Villain XP level-up draw (MISSING — G5)",
-      "kind": "group",
-      "group": "Draft & Progression Draws",
-      "plain": "GAP G5. MVP §10 says that when a Villain levels via XP (digging / Relics / structure destruction), they draw 3 Verses, pick 1, applied permanently, chosen Verse removed from pool. Only the Hero paid Indulgence and the pre-match draft exist — there is no XP-triggered in-match draw path for Villains.",
-      "spec": "missing",
-      "specNote": "MVP §10 Villain level-up draw has no implementing system."
+      "id": "draw",
+      "label": "Favor",
+      "group": "Miracles",
+      "kind": "Rule",
+      "plain": "The base price of a draw is 1 Favor. Each draw moves one card from Scripture to your offers. When the deck runs out, cards in Ether return to the draw pool."
     },
     {
-      "id": "n-indulge",
-      "label": "UDR_IndulgenceComponent",
-      "kind": "class",
-      "file": "Source/DungeonRivals/Public/DR_IndulgenceComponent.h",
-      "dir": "Source/DungeonRivals/Public",
-      "group": "Market Indulgence",
-      "plain": "The in-match paid acquisition state machine (ADR-0034), living on the player CONTROLLER so acquisitions survive Hero respawn. Flow: spend Gold to open a draw → server rolls CandidateCount candidates from the audience-filtered pool → player picks 1 → its modifiers apply permanently (Duration=0) and re-apply on every possession. Server-authoritative: clients propose, the server re-derives cost and validates the pick. NOTE: GodSpecific audience is excluded here (G4 — no god-identity seam yet).",
-      "spec": "matches",
-      "specNote": "ADR-0034 fully implemented + proven; GodSpecific audience + live source are follow-ups."
+      "id": "stats",
+      "label": "Stat purchases",
+      "group": "Miracles",
+      "kind": "Rule",
+      "plain": "Spend 1 Favor or 1 Power to buy a stat upgrade instead of using that point on a card."
     },
     {
-      "id": "n-indulgesettings",
-      "label": "UDR_IndulgenceSettings",
-      "kind": "class",
-      "file": "Source/DungeonRivals/Public/DR_IndulgenceSettings.h",
-      "dir": "Source/DungeonRivals/Public",
-      "group": "Market Indulgence",
-      "plain": "Data-driven tuning for the market: the LevelCosts[] cost curve (NO cost constant in C++ — designers own the numbers), MaxIndulgenceLevel (10), CandidateCount (3), bDedupeAgainstOwned, and optional per-tier TierWeights. GetCostForNextLevel is a pure lookup returning INDEX_NONE at cap. Soft (warning-only) validation, per the ADR-0027 hard/soft split.",
-      "spec": "matches",
-      "specNote": "Cost is authored data, not a formula; cap + roll config all data-driven."
+      "id": "cost",
+      "label": "Power",
+      "group": "Activation",
+      "kind": "Rule",
+      "plain": "Start with printed Power and apply active discounts. A bonus activation can be free. An unaffordable choice stays in the offers."
     },
     {
-      "id": "n-gold",
-      "label": "UDR_GoldLedgerComponent",
-      "kind": "class",
-      "file": "Source/DungeonRivals/Public/DR_GoldLedgerComponent.h",
-      "dir": "Source/DungeonRivals/Public",
-      "group": "Market Indulgence",
-      "plain": "The per-player Gold source-of-truth (ADR-0035), consumed UNCHANGED by Indulgence. Its static TrySpendGold(controller, cost) is an atomic check-and-debit — so a client cannot draw while broke via timing. Indulgence charges here at draw-open.",
-      "spec": "matches",
-      "specNote": "Reused as-is; the SPEND seam for the market."
+      "id": "gospel",
+      "label": "Gospel",
+      "group": "Activation",
+      "kind": "Rule",
+      "plain": "Active cards live here. Claiming a Verse does not require replacing an earlier one. On Pick and On Gospel Enter trigger when the Verse activates."
     },
     {
-      "id": "n-resolver",
-      "label": "Live-Scripture resolver (MISSING — G3)",
-      "kind": "group",
-      "group": "Market Indulgence",
-      "plain": "GAP G3. Indulgence's MatchScripture is never wired from the running match's config, so EnsureSourcePool falls back to a dev pool (or a harness-seeded pool). Production needs a server-side resolver that sets MatchScripture (the God/match deck) so the paid market rolls from real content instead of placeholders.",
-      "spec": "missing",
-      "specNote": "ADR-0034 §2.1 TD follow-up: no component wires MatchScripture from live match config."
+      "id": "ether",
+      "label": "Ether",
+      "group": "Activation",
+      "kind": "Rule",
+      "plain": "Cards sent here are outside the active Gospel. Effects can interact with them before they cycle back into the deck."
     },
     {
-      "id": "n-gamepc",
-      "label": "ADR_GamePC",
-      "kind": "class",
-      "file": "Source/DungeonRivals/Public/DR_GamePC.h",
-      "dir": "Source/DungeonRivals/Public",
-      "group": "Controller & Match Integration",
-      "plain": "The persistent player controller (this project has NO PlayerState). Hosts the Indulgence subobject and the GoldLedger, and exposes the two Server_RequestIndulgenceDraw / Server_RequestIndulgencePick RPCs that forward to the component — the client-proposes / server-grants boundary. Because it outlives the pawn, per-match Verse ownership is durable across death.",
-      "spec": "matches",
-      "specNote": "Controller-hosted so acquisitions survive respawn (ADR-0034 §0034.1)."
+      "id": "realm",
+      "label": "Realm effects",
+      "group": "Activation",
+      "kind": "Rule",
+      "plain": "A realm benefit can grant currency, grant Favor, heal allies, spawn resource oozes or improve tile recovery. The last two require a Villainous Verse."
     },
     {
-      "id": "n-gameinstance",
-      "label": "UDR_GameInstance",
-      "kind": "class",
-      "file": "Source/DungeonRivals/Public/DR_GameInstance.h",
-      "dir": "Source/DungeonRivals/Public",
-      "group": "Controller & Match Integration",
-      "plain": "Carries the pre-match drafted loadout across the level load: SetDraftedVerses / GetDraftedVerses / ClearDraftedVerses, plus OpenScriptureDraft to show the draft widget. It faithfully STORES and logs the loadout — but nothing reads it back to apply it (the visible half of G2).",
-      "spec": "partial",
-      "specNote": "Storage works; stored loadout is never consumed to apply modifiers (G2)."
+      "id": "dot",
+      "label": "Burn and Poison",
+      "group": "Combat keywords",
+      "kind": "Rule",
+      "plain": "Both deal damage over time. Orange indicates Burn and dark green indicates Poison. Effects that check one do not trigger from the other."
+    },
+    {
+      "id": "frost",
+      "label": "Chill and Freeze",
+      "group": "Combat keywords",
+      "kind": "Rule",
+      "plain": "A frost hit chills for 2 seconds, slowing movement by 25%. Another hit while chilled freezes for 1 second. A 6-second grace period prevents immediate repeat freezes. Frozen units turn cyan."
+    },
+    {
+      "id": "bind",
+      "label": "Root and Slow",
+      "group": "Combat keywords",
+      "kind": "Rule",
+      "plain": "Root is a snare that stops movement. Slow reduces speed. Freedom protects against Root and Slow. Neither effect alone stops attacks."
+    },
+    {
+      "id": "lock",
+      "label": "Stun and Freeze",
+      "group": "Combat keywords",
+      "kind": "Rule",
+      "plain": "Both interrupt movement and attacks. Stun pulses white. A snared unit can still attack a target in range."
     }
   ],
   "edges": [
-    { "from": "n-scripture", "to": "n-verse", "label": "contains", "kind": "data", "detail": "A Scripture is an ordered set of Verse assets and also the match draw pool; uniqueness + Power=50 are validated against these Verses." },
-    { "from": "n-verse", "to": "n-statmod", "label": "payload", "kind": "data", "detail": "Each Verse carries a TArray<FDR_StatModifier> — its whole behavior is these modifiers, with no bespoke per-Verse code (MVP §12)." },
-    { "from": "n-statcomp", "to": "n-statmod", "label": "evaluates", "kind": "data", "detail": "UDR_StatComponent stores FDR_StatModifiers server-side and resolves them in GetFinalStatValue; AddModifier is the single entry point." },
-    { "from": "n-content", "to": "n-verse", "label": "should author", "kind": "data", "detail": "~100 Verses + 2 God Scriptures should instantiate these asset classes — currently none exist (G1)." },
-    { "from": "n-draftctrl", "to": "n-scripture", "label": "seeds pool", "kind": "data", "detail": "SeedFromScripture pulls up to 5 Verses per tier from the God Scripture into the draw pool." },
-    { "from": "n-draftctrl", "to": "n-verse", "label": "draws / picks", "kind": "data", "detail": "Runs 3 rounds of draw-3-pick-1; SelectedVerses becomes the pre-match loadout." },
-    { "from": "n-draftui", "to": "n-draftctrl", "label": "drives", "kind": "call", "detail": "The UI calls Initialize / GetCurrentDraw / PickVerseByIndex to run the draft state machine each round." },
-    { "from": "n-draftui", "to": "n-gameinstance", "label": "commits", "kind": "data", "detail": "On finish, the UI calls SetDraftedVerses so the picked loadout survives into the match." },
-    { "from": "n-gameinstance", "to": "n-draftapply", "label": "should feed", "kind": "data", "detail": "GetDraftedVerses() holds the loadout, but nothing consumes it — the applier does not exist (G2)." },
-    { "from": "n-draftapply", "to": "n-statcomp", "label": "should apply", "kind": "data", "detail": "A match-start applier should push drafted Verse modifiers onto the pawn's StatComponent via the shared ApplyVerseModifiers seam — not built (G2)." },
-    { "from": "n-villaindraw", "to": "n-verse", "label": "should draw", "kind": "data", "detail": "On Villain XP level-up (MVP §10) the player should draw 3 Verses and keep 1 permanently — no consumer exists (G5)." },
-    { "from": "n-indulge", "to": "n-indulgesettings", "label": "reads tuning", "kind": "data", "detail": "Cost curve, cap, candidate count, dedupe, and tier weights are all read from the settings asset (no C++ constants)." },
-    { "from": "n-indulge", "to": "n-scripture", "label": "source pool", "kind": "data", "detail": "EnsureSourcePool audience-filters MatchScripture.Verses (Generic + the player's Hero/Villain bucket) into the eligible roll pool." },
-    { "from": "n-indulge", "to": "n-verse", "label": "rolls & owns", "kind": "data", "detail": "Rolls CandidateCount distinct candidate Verses; the picked Verse joins OwnedVerses permanently for the match." },
-    { "from": "n-indulge", "to": "n-gold", "label": "debits", "kind": "call", "detail": "TrySpendGold (atomic, ADR-0035) charges the level cost at draw-open; if broke, no draw opens and nothing mutates." },
-    { "from": "n-indulge", "to": "n-statcomp", "label": "applies permanent", "kind": "call", "detail": "ApplyVerseModifiers pushes each owned Verse's modifiers with Duration=0 via AddModifier, re-applied to every respawned pawn." },
-    { "from": "n-resolver", "to": "n-indulge", "label": "should set MatchScripture", "kind": "data", "detail": "A server resolver should wire the live match Scripture into the component; missing, so it falls back to a dev pool (G3)." },
-    { "from": "n-gamepc", "to": "n-indulge", "label": "hosts + RPCs", "kind": "call", "detail": "ADR_GamePC owns the Indulgence subobject and forwards Server_RequestIndulgenceDraw/Pick — client proposes, server grants." }
+    {
+      "from": "alignment",
+      "to": "gusect",
+      "label": "qualifies",
+      "kind": "data",
+      "detail": "A devotee determines the faction and trait pool."
+    },
+    {
+      "from": "limits",
+      "to": "cost",
+      "label": "printed Power",
+      "kind": "data",
+      "detail": "Budget the same printed number in deck construction and at activation."
+    },
+    {
+      "from": "dice",
+      "to": "draw",
+      "label": "Favor",
+      "kind": "data",
+      "detail": "Draw a Verse."
+    },
+    {
+      "from": "dice",
+      "to": "cost",
+      "label": "Power",
+      "kind": "data",
+      "detail": "Activate a drawn Verse."
+    },
+    {
+      "from": "dice",
+      "to": "stats",
+      "label": "either",
+      "kind": "data",
+      "detail": "Stat upgrades compete with drawing and activation."
+    },
+    {
+      "from": "draw",
+      "to": "cost",
+      "label": "offer",
+      "kind": "data",
+      "detail": "Choose which drawn card to activate."
+    },
+    {
+      "from": "cost",
+      "to": "gospel",
+      "label": "activate",
+      "kind": "data",
+      "detail": "Pay the final cost to add the card to the Gospel."
+    },
+    {
+      "from": "ether",
+      "to": "draw",
+      "label": "recycle",
+      "kind": "data",
+      "detail": "Ether replenishes an empty draw pile."
+    },
+    {
+      "from": "gospel",
+      "to": "realm",
+      "label": "resolve",
+      "kind": "data",
+      "detail": "Apply the benefit to the owner’s board."
+    },
+    {
+      "from": "gospel",
+      "to": "dot",
+      "label": "on hit",
+      "kind": "data",
+      "detail": "An active build can let minions apply damage over time."
+    },
+    {
+      "from": "yorn",
+      "to": "bind",
+      "label": "snare",
+      "kind": "data",
+      "detail": "A tower shot can apply Root."
+    },
+    {
+      "from": "frost",
+      "to": "lock",
+      "label": "freeze",
+      "kind": "data",
+      "detail": "A second frost hit can disable a chilled target."
+    }
   ]
-}
-;
+};
 const SVGNS = "http://www.w3.org/2000/svg";
 const world = document.getElementById("world");
 const svg = document.getElementById("edges");
@@ -525,10 +542,10 @@ scripts.forEach(function(sc){
 const hasMembers = scripts.some(function(sc){ return (sc.members||[]).length; });
 
 // ---------- header ----------
-document.getElementById("title").textContent = DATA.title || "Code Outline";
+document.getElementById("title").textContent = DATA.title || "Rules map";
 document.getElementById("scope").textContent = DATA.scope || "";
 document.getElementById("summary").innerHTML = renderSummary(DATA.summary);
-document.title = (DATA.title || "Code Outline");
+document.title = (DATA.title || "Rules map");
 if (DATA.spec) {
   const m = (DATA.spec.overallMatch || "unknown");
   document.getElementById("spec").innerHTML =
@@ -559,7 +576,7 @@ let MODE = (function(){
   if (saved && MODES.indexOf(saved) >= 0) return saved;
   return (DATA.defaultView && MODES.indexOf(DATA.defaultView) >= 0) ? DATA.defaultView : MODES[0];
 })();
-const MODE_LABEL = { feature:"Feature - scripts in categories", script:"Script - members in scripts" };
+const MODE_LABEL = { feature:"Feature - scripts in categories", script:"Script - members in rules" };
 const MODE_HINT = { feature:"click a category, script, or connector", script:"click a script or a member" };
 const sel = document.getElementById("viewMode");
 sel.innerHTML = MODES.map(function(m){ return '<option value="'+m+'">'+esc(MODE_LABEL[m]||m)+'</option>'; }).join("");
@@ -603,7 +620,7 @@ function buildFeature(){
   containers = categories.map(function(cat){
     return { label: cat.label, model: cat, cls:"cat",
       nodes: (scriptsByCat[cat.label]||[]).map(function(sc){ return sc.id; }),
-      meta: (scriptsByCat[cat.label]||[]).length + " scripts", onClick: function(){ openCategory(cat); } };
+      meta: (scriptsByCat[cat.label]||[]).length + " rules", onClick: function(){ openCategory(cat); } };
   });
   layoutFeature();
 }
@@ -710,10 +727,8 @@ function updateLegend(){
       [["k-fn","function"],["k-field","field"],["k-delegate","delegate"]].map(function(l){
         return '<span><i style="background:var(--'+l[0]+')"></i>'+l[1]+'</span>'; }).join("");
   } else {
-    document.getElementById("legend-title").textContent = "Spec match";
-    document.getElementById("legend-items").innerHTML =
-      [["match","matches"],["partial","partial"],["missing","missing/drift"],["extra","extra"],["unknown","unknown"]]
-      .map(function(l){ return '<span><i style="background:var(--'+l[0]+')"></i>'+l[1]+'</span>'; }).join("");
+    document.getElementById("legend-title").textContent = "Rules map";
+    document.getElementById("legend-items").textContent = "Select a rule or connection for details.";
   }
 }
 function placeNodes(){ activeNodes.forEach(function(n){ n._el.style.left=n.x+"px"; n._el.style.top=n.y+"px"; }); }
@@ -883,15 +898,11 @@ function openCategory(cat){
     const fromIn=ids[e.from], toIn=ids[e.to];
     if (fromIn && !toIn) out++; if (toIn && !fromIn) incoming++;
   });
-  toggleSec("s-stats-wrap", row("Scripts", scs.length) + row("Depends on", out) + row("Depended on by", incoming));
+  toggleSec("s-stats-wrap", row("Rules", scs.length) + row("Depends on", out) + row("Depended on by", incoming));
   const dirs = {}; scs.forEach(function(sc){ dirs[sc.dir||"(root)"]=1; });
   toggleSec("s-loc-wrap", row("Folders", Object.keys(dirs).join(", ")) +
-    '<div style="margin-top:6px"><span class="lk">Scripts</span></div>' +
+    '<div style="margin-top:6px"><span class="lk">Rules</span></div>' +
     '<ul>'+scs.map(function(sc){ return '<li>'+esc(sc.label)+'</li>'; }).join("")+'</ul>');
-  const sc = specClass(cat.spec || (DATA.spec&&DATA.spec.overallMatch));
-  toggleSec("s-spec-wrap", '<span class="badge b-'+sc+'">'+esc(cat.spec||(DATA.spec&&DATA.spec.overallMatch)||"unknown")+'</span>'+
-    (cat.specNote ? '<div class="k" style="margin-top:6px">'+esc(cat.specNote)+'</div>' :
-      (DATA.spec&&DATA.spec.notes ? '<div class="k" style="margin-top:6px">'+esc(DATA.spec.notes)+'</div>' : "")));
   openPanel();
 }
 
@@ -902,27 +913,6 @@ function openScript(n){
   document.getElementById("s-title").textContent = sc.label || sc.id;
   document.getElementById("s-key").textContent = [sc.kind, sc.lang].filter(Boolean).join("  \u2022  ");
   toggleSec("s-plain-wrap", esc(sc.plain || "(no explanation authored yet)"));
-  const mems = sc.members || [];
-  const fns = mems.filter(function(m){ return m.kind==="method"||m.kind==="function"; }).length;
-  const flds = mems.filter(function(m){ return m.kind==="field"||m.kind==="param"; }).length;
-  toggleSec("s-stats-wrap", row("Directory", sc.dir||"(root)") + row("Lines of code", sc.lines||"?") +
-    row("Functions", fns) + row("Fields / params", flds));
-  // clickable member breakdown -> focus in whiteboard
-  if (mems.length){
-    const html = '<ul class="members">' + mems.map(function(m){
-      return '<li data-mid="'+esc(m.id)+'"><span class="mn">'+esc(m.name)+'</span>'+
-        (m.type?' <span class="mt">'+esc(m.type)+'</span>':'')+
-        ' <span class="mk">'+esc(m.kind)+'</span>'+
-        (m.plain?'<span class="md">'+esc(m.plain)+'</span>':'')+'</li>';
-    }).join("") + '</ul>';
-    toggleSec("s-members-wrap", html);
-    document.querySelectorAll("#s-members li").forEach(function(li){
-      li.addEventListener("click", function(){ focusMember(li.getAttribute("data-mid")); });
-    });
-  }
-  const spc = specClass(sc.spec);
-  toggleSec("s-spec-wrap", '<span class="badge b-'+spc+'">'+esc(sc.spec||"unknown")+'</span>'+
-    (sc.specNote ? '<div class="k" style="margin-top:6px">'+esc(sc.specNote)+'</div>' : ""));
   openPanel();
 }
 

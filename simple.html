@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Dungeon Rivals — the Verse System (simple version)</title>
+<title>Rival Rites · First match</title>
 <style>
   :root{
     --bg:#0e1116; --card:#161b22; --line:#30363d; --ink:#e6edf3; --soft:#8b949e;
@@ -71,13 +71,14 @@
   footer{text-align:center;color:var(--soft);font-size:13px;margin-top:32px;}
   footer a{color:var(--accent);}
   @media (max-width:700px){.two{grid-template-columns:1fr;}}
+.modebar{flex-wrap:wrap} .term p{margin:0.3em 0} @media(max-width:650px){.gloss,.grid.g2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>🎴 Dungeon Rivals — the Verse System</h1>
-    <p class="sub">The whole idea: <b>players collect <em>Verses</em> that reshape their character — for better <i>and</i> worse.</b></p>
+    <h1>Rival Rites · First match</h1>
+    <p class="sub">Build around a unit, a defense or a way to win.</p>
   </header>
 
   <div class="modebar">
@@ -86,112 +87,19 @@
     <a href="outline.html">🛠️ Technical view</a>
     <a href="scrolls.html">🧿 Scrolls</a>
   </div>
+  <div class="step"><div class="emoji" aria-hidden="true">📖</div><div><h2>Choose your Scripture</h2><p>Your Scripture is your deck. Bring <b>at least 10 different Verses</b> worth <b>up to 60 Power</b>. Only one can be Divine. Neutral cards fit either side. For other cards, match your God’s faction and at least one moral trait. Check any exclusive God requirement too.</p></div></div>
 
-  <div class="step">
-    <div class="emoji">🃏</div>
-    <div>
-      <h2>1. A <em>Verse</em> is a power-up with a catch</h2>
-      <p>Every Verse gives you something good <b>and</b> something bad. The bigger the upside, the bigger the trade-off.</p>
-      <div class="good-bad">
-        <span class="pill up">+2 Attack</span><span class="pill down">−2 Speed</span>
-        <span class="pill up">Immune to fire</span><span class="pill down">…but leaves a fire trail</span>
-      </div>
-      <p style="margin-top:8px">Verses come in four grades — <b>Standard</b>, <b>Doctrine</b>, <b>Sacred</b> and <b>Divine</b>. Standard ones are plain, cheap and flexible; each rarer grade is more powerful, weirder and more flavorful — and eats far more of your power budget.</p>
-      <span class="aka">think: a power-up card that costs you a little something</span>
-    </div>
-  </div>
+  <div class="step"><div class="emoji" aria-hidden="true">🏰</div><div><h2>Prepare your grid</h2><p>In a standard Rite, you start at home. As a Hero, build a Castle defense and recruit a party. As a Villain, dig out your dungeon and raise minions. Your defenses will fight while your Devotee invades.</p></div></div>
 
-  <div class="arrow">▼</div>
+  <div class="step"><div class="emoji" aria-hidden="true">🎲</div><div><h2>Buy a Miracle</h2><p>Spend <b>Gold</b> as a Hero or <b>Resonite</b> as a Villain. Your first Miracle rolls three dice. Each later purchase rolls one more. The dice give you Favor and Power to spend.</p></div></div>
 
-  <div class="step">
-    <div class="emoji">📖</div>
-    <div>
-      <h2>2. A <em>Scripture</em> is the set of Verses you bring to battle</h2>
-      <p>Your <b>Character picks your God</b> — that sets your theme, a bit like your team color. Then you build your Scripture under four simple rules:</p>
-      <div class="good-bad">
-        <span class="pill up">at least 30 Verses</span>
-        <span class="pill up">a power budget of 60 or less</span>
-        <span class="pill up">no duplicates (singleton)</span>
-        <span class="pill up">at most one Divine Verse</span>
-      </div>
-      <p style="margin-top:8px">The <b>60-Power budget</b> is a ceiling, not a target, and you may pack <b>at most one Divine Verse</b>. Spend heavily on a powerful Verse and less power remains for the rest of your deck. The default is singleton; a specific God or Verse rule may allow an exception. There is <b>no separate Sacred cap</b>: the Power budget and minimum 30-card Scripture already constrain expensive cards.</p>
-      <span class="aka">think: your personal deck, themed around your God</span>
-    </div>
-  </div>
+  <div class="step"><div class="emoji" aria-hidden="true">🃏</div><div><h2>Draw and activate</h2><p>Spend <b>1 Favor</b> to draw a Verse. Pay its Power cost to activate it in your <b>Gospel</b>. You can hold a card while you save. A Verse in your hand has no effect yet.</p></div></div>
 
-  <p class="sec-title">Using your Verses</p>
+  <div class="step"><div class="emoji" aria-hidden="true">❄️</div><div><h2>Read the enemy build</h2><p>Frost attacks chill your units. Another frost hit during chill can freeze them. If you need to keep moving, look for protection against slows and roots. If cold damage is killing your units, choose cold resistance.</p></div></div>
 
-  <div class="two">
-    <div class="mini tagA">
-      <div class="emoji">🛠️</div>
-      <h3>Before the match</h3>
-      <p>You build your Scripture — your deck of Verses — around your God’s theme.</p>
-      <span class="aka">think: packing your bag before a trip</span>
-    </div>
-    <div class="mini tagB">
-      <div class="emoji">⬆️</div>
-      <h3>During the match</h3>
-      <p>Each purchased level grants a draw to claim during <b>Prep or Invade</b>: reveal <b>3 Verses</b>, select <b>1</b>, discard <b>2</b> to Ether, subject to authored God/Verse exceptions. Closing keeps the same offer; select before claiming another draw. Effects apply immediately, legal choices remain available after Devotee death, and play <b>never pauses</b>.</p>
-      <span class="aka">think: level up, pick a reward</span>
-    </div>
-  </div>
+  <div class="step"><div class="emoji" aria-hidden="true">⚔️</div><div><h2>Race for the objective</h2><p>During Invasion the Hero must defeat the Villcore and carry its Unstable Core back to the dungeon entrance altar. The Villain wins by destroying the Castle core. A timed standard Rite ends in a draw if neither side wins before time runs out.</p></div></div>
 
-  <div class="step">
-    <div class="emoji">✨</div>
-    <div>
-      <h2>…and special Verses can bend those rules</h2>
-      <p>Some Verses and Gods change the numbers and words: keep more than one, get tossed Verses back, hold one for next time, or upgrade a slot into a stronger random Verse. That “rules can rewrite the rules” twist is what makes each God feel different.</p>
-      <span class="aka">think: the wild cards that break the normal rules</span>
-    </div>
-  </div>
-
-  <div class="arrow">▼</div>
-
-  <div class="step">
-    <div class="emoji">⚙️</div>
-    <div>
-      <h2>3. One calculator adds it all up</h2>
-      <p>Your Verses <b>and</b> your God’s rules all feed the same calculator that decides your final stats. One place to add things up keeps the whole game fair.</p>
-      <span class="aka">think: the game’s scoreboard math</span>
-    </div>
-  </div>
-
-  <div class="step">
-    <div class="emoji">🦸🦹</div>
-    <div>
-      <h2>4. Both sides buy levels, using different currencies</h2>
-      <p><b>Start at level 1</b> with no free starting draw; stop at <b>level 10</b>. That means nine standard level-up draws, each normally offering 3 Verses to select 1.</p>
-      <div class="good-bad">
-        <span class="pill up">🦸 Heroes earn <b>Gold</b> through Market trading and eligible Villain Minion kills, then <b>buy</b> levels</span>
-        <span class="pill up">🦹 Villains earn <b>Resonite</b> from digging and killing Hero Minions or structures, then <b>buy</b> levels</span>
-      </div>
-      <p style="margin-top:8px">Resonite is the Villain's Gold-equivalent currency: level purchases spend the <b>same stash</b> as other Resonite purchases. There is <b>no separate Villain XP track</b>; collecting currency does not automatically level you up.</p>
-      <p style="margin-top:8px">The nine level-ups cost Heroes <b>6, 8, 10, 12, 14, 16, 18, 20, 22 Gold</b> (126 total), and Villains <b>10, 15, 20, 25, 30, 35, 40, 45, 50 Resonite</b> (270 total). God milestones occur at <b>levels 3, 6 and 9</b>.</p>
-      <p style="margin-top:8px"><b>Approved RR rules, September 13, 2026.</b> Reward amounts and unresolved God/card policies still need approval; this is design intent, not proof of implementation. See the <a href="moderate.html">Moderate view</a> for the full table and purchase rules.</p>
-      <span class="aka">think: same ladder, different wallets</span>
-    </div>
-  </div>
-
-  <p class="sec-title">Historical DR build snapshot — not current RR progress</p>
-  <p>These retained build claims describe an earlier DR snapshot. They were not re-verified for this update and do not establish current Rival Rites implementation or gate completion.</p>
-  <div class="legend">
-    <span><i style="background:var(--good)"></i>Works</span>
-    <span><i style="background:var(--wait)"></i>Almost</span>
-    <span><i style="background:var(--todo)"></i>Not yet</span>
-  </div>
-  <div class="status">
-    <div class="row"><span class="dot good"></span><div><b>The calculator works</b><span>The math that adds up every Verse is built and tested.</span></div></div>
-    <div class="row"><span class="dot good"></span><div><b>Buying Verses mid-match works</b><span>Spending Gold to grab a Verse during a match is fully done and proven.</span></div></div>
-    <div class="row"><span class="dot wait"></span><div><b>The pre-match picks don’t switch on yet</b><span>You can build and preview a loadout, but it doesn’t actually take effect once the match starts. Small fix.</span></div></div>
-    <div class="row"><span class="dot todo"></span><div><b>No real Verses or Gods made yet</b><span>The machine is ready, but the first ~100 Verses and the launch Gods (2 villains + 2 heroes) aren’t authored — everything uses placeholders.</span></div></div>
-    <div class="row"><span class="dot todo"></span><div><b>The level-up draw &amp; “rule-bending” system isn’t built</b><span>The keep-1-of-3 draw, the wild-card keywords, and God rules are designed but not coded — this is the real heart of the game still to come.</span></div></div>
-  </div>
-
-  <div class="analogy">
-    🧁 <b>In one line:</b> it’s a card game living inside a video game. Build a <em>Scripture</em> around your God, buy levels with your faction's currency, then claim <em>Verses</em> that make you stronger but come with a catch — and the rarest ones rewrite the rules.
-  </div>
-
-  <footer>Simple view · pair with the <a href="outline.html">technical view</a> for the engineering detail.</footer>
+  <footer><a href="moderate.html">Read the full rules and glossary</a> · <a href="scrolls.html">Browse Verses</a></footer>
 </div>
 </body>
 </html>
